@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunities — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html" class="active">Opportunities</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="label">Your Future</span>
+  <h1 class="section-title">Opportunities</h1>
+  <p class="section-sub">Universities, colleges, bursaries and learnerships — with clear application requirements so you know exactly what you need.</p>
+</div>
+
+<!-- HOW TO APPLY REQUIREMENTS -->
+<section style="padding: 0 5% 70px;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <span class="label">Before You Apply</span>
+      <h2 class="section-title">What You'll Need</h2>
+      <p class="section-sub">Almost every application — university, bursary or college — requires these documents. Get them ready early.</p>
+    </div>
+
+    <div class="requirements-grid reveal">
+      <div class="requirement-card">
+        <span class="req-icon">📊</span>
+        <h3>APS Score</h3>
+        <p>Your Admission Point Score calculated from your Grade 12 marks. Different courses have different minimum APS requirements.</p>
+        <a href="tools.html" class="btn btn-outline" style="margin-top:14px;font-size:12px;padding:8px 16px;">Calculate Mine →</a>
+      </div>
+      <div class="requirement-card">
+        <span class="req-icon">📚</span>
+        <h3>Required Subjects</h3>
+        <p>Certain courses require specific subjects — e.g. Engineering needs Maths &amp; Physical Science. Check requirements before applying.</p>
+      </div>
+      <div class="requirement-card">
+        <span class="req-icon">📋</span>
+        <h3>Certified Documents</h3>
+        <p>You'll need certified copies of your ID, school reports (Grade 10–12), and matric certificate. Get certified copies from a police station.</p>
+      </div>
+      <div class="requirement-card">
+        <span class="req-icon">🪪</span>
+        <h3>ID Copy</h3>
+        <p>A certified copy of your South African ID document or birth certificate is required for all official applications.</p>
+      </div>
+      <div class="requirement-card">
+        <span class="req-icon">📅</span>
+        <h3>Application Deadlines</h3>
+        <p>Most universities close applications between <strong>August–September</strong>. Bursary deadlines vary. Apply as early as possible.</p>
+      </div>
+      <div class="requirement-card">
+        <span class="req-icon">💳</span>
+        <h3>Application Fee</h3>
+        <p>Most universities charge R100–R200 to apply. NSFAS and some bursaries are free to apply. Check each institution's website.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER + SEARCH -->
+<section style="padding: 0 5% 100px;">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <div class="search-wrap reveal">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="opp-search" placeholder="Search opportunities..." oninput="searchOpps(this.value)">
+      <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none;">✕</button>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="university">Universities</button>
+      <button class="filter-btn" data-filter="college">Colleges</button>
+      <button class="filter-btn" data-filter="bursary">Bursaries</button>
+      <button class="filter-btn" data-filter="learnership">Learnerships</button>
+    </div>
+
+    <div id="no-results" class="no-results" style="display:none;">
+      <div style="font-size:36px;margin-bottom:12px;">🔎</div>
+      <p>No opportunities match your search. Try different keywords.</p>
+    </div>
+
+    <div class="opps-grid" id="opps-grid">
+
+      <!-- UNIVERSITIES -->
+      <div class="opp-card reveal" data-type="university" data-name="university pretoria up tuks engineering law medicine aps 30">
+        <span class="opp-tag">University</span>
+        <h3>University of Pretoria (UP)</h3>
+        <p>One of SA's top research universities. Strong in Engineering, Law, Health Sciences, and Education. Min APS varies by faculty (28–40+).</p>
+        <div class="opp-meta">
+          <span>📅 Opens: March · Closes: June–September</span>
+          <span>📊 Min APS: 28+ (varies by course)</span>
+        </div>
+        <a href="https://www.up.ac.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="university johannesburg uj engineering commerce arts aps 28">
+        <span class="opp-tag">University</span>
+        <h3>University of Johannesburg (UJ)</h3>
+        <p>A leading metropolitan university offering Engineering, Commerce, Law, Health, and Humanities. Competitive APS required per faculty.</p>
+        <div class="opp-meta">
+          <span>📅 Opens: April · Closes: September</span>
+          <span>📊 Min APS: 24–34 (varies)</span>
+        </div>
+        <a href="https://www.uj.ac.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="tshwane university technology tut diploma engineering IT">
+        <span class="opp-tag">University</span>
+        <h3>Tshwane University of Technology (TUT)</h3>
+        <p>SA's largest university of technology. Offers diplomas and degrees in Engineering, IT, Business, Arts, and more — very accessible APS.</p>
+        <div class="opp-meta">
+          <span>📅 Opens: April · Closes: September</span>
+          <span>📊 Min APS: 20–28 (varies)</span>
+        </div>
+        <a href="https://www.tut.ac.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="north west university nwu law education commerce aps 26">
+        <span class="opp-tag">University</span>
+        <h3>North-West University (NWU)</h3>
+        <p>Offers strong programmes in Law, Education, Commerce, Health Sciences, and Natural Sciences across three campuses.</p>
+        <div class="opp-meta">
+          <span>📅 Opens: March · Closes: August</span>
+          <span>📊 Min APS: 22–32 (varies)</span>
+        </div>
+        <a href="https://www.nwu.ac.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="unisa distance learning online flexible degree aps low">
+        <span class="opp-tag">University</span>
+        <h3>UNISA — Distance Learning</h3>
+        <p>Study from anywhere in South Africa. One of the world's largest universities. Perfect for working students or those needing flexibility.</p>
+        <div class="opp-meta">
+          <span>📅 Enrolment: January &amp; July</span>
+          <span>📊 Min APS: Varies — generally accessible</span>
+        </div>
+        <a href="https://www.unisa.ac.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="wits witwatersrand johannesburg law medicine engineering aps high">
+        <span class="opp-tag">University</span>
+        <h3>Wits University</h3>
+        <p>Leading research university in Johannesburg. Renowned for Medicine, Law, Engineering, and Business. Highly competitive entry.</p>
+        <div class="opp-meta">
+          <span>📅 Opens: March · Closes: September</span>
+          <span>📊 Min APS: 30–40+ (depends on course)</span>
+        </div>
+        <a href="https://www.wits.ac.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <!-- TVET COLLEGES -->
+      <div class="opp-card reveal" data-type="college" data-name="tvet college national certificate vocational NCV matric low aps">
+        <span class="opp-tag">College</span>
+        <h3>TVET Colleges (Nationwide)</h3>
+        <p>50+ public TVET colleges across SA offering NCV (National Certificate Vocational) and N1–N6 programmes in Engineering, Business, and more.</p>
+        <div class="opp-meta">
+          <span>📅 Applications: January &amp; July</span>
+          <span>📊 Min APS: No minimum — Grade 9–12 accepted</span>
+        </div>
+        <a href="https://www.dhet.gov.za" target="_blank" class="btn btn-outline">Find a College →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="college" data-name="college agriculture fisheries hospitality arts trades NQF">
+        <span class="opp-tag">College</span>
+        <h3>Sector Education Colleges</h3>
+        <p>Specialised colleges for Agriculture, Hospitality, Arts &amp; Culture, Maritime, and more. Programmes lead to NQF-accredited qualifications.</p>
+        <div class="opp-meta">
+          <span>📅 Enrolment: January</span>
+          <span>📊 Min: Grade 9 or 12 depending on course</span>
+        </div>
+        <a href="https://www.dhet.gov.za" target="_blank" class="btn btn-outline">Learn More →</a>
+      </div>
+
+      <!-- BURSARIES -->
+      <div class="opp-card reveal" data-type="bursary" data-name="nsfas national student financial aid funding tvet university government">
+        <span class="opp-tag">Bursary</span>
+        <h3>NSFAS Funding</h3>
+        <p>Government funding for eligible South African students at public universities and TVET colleges. Covers tuition, accommodation, meals and transport allowance.</p>
+        <div class="opp-meta">
+          <span>📅 Applications: September–January</span>
+          <span>📊 Requirements: SA citizen, household income under R350k/year</span>
+        </div>
+        <a href="https://www.nsfas.org.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="sasol engineering science technology bursary full employment">
+        <span class="opp-tag">Bursary</span>
+        <h3>Sasol Bursary Programme</h3>
+        <p>Full bursaries for top students in Engineering, Science, and Technology. Includes vacation work and possible employment after graduation.</p>
+        <div class="opp-meta">
+          <span>📅 Deadline: August/September annually</span>
+          <span>📊 Requirements: 70%+ in Maths &amp; Science, APS 30+</span>
+        </div>
+        <a href="https://www.sasol.com" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="allan gray orbis entrepreneurship fellowship bursary">
+        <span class="opp-tag">Bursary</span>
+        <h3>Allan Gray Orbis Foundation</h3>
+        <p>For entrepreneurially-minded students. Covers full university fees plus a fellowship programme for exceptional young South Africans.</p>
+        <div class="opp-meta">
+          <span>📅 Applications: June–August</span>
+          <span>📊 Requirements: Academic excellence + entrepreneurial mindset</span>
+        </div>
+        <a href="https://www.allangrayorbis.org" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="nedbank banking finance accounting IT bursary mentorship">
+        <span class="opp-tag">Bursary</span>
+        <h3>Nedbank Bursary</h3>
+        <p>Financial bursaries for students studying Finance, Accounting, IT, or Engineering. Includes mentorship and possible employment upon graduation.</p>
+        <div class="opp-meta">
+          <span>📅 Deadline: August annually</span>
+          <span>📊 Requirements: 65%+ average, relevant degree</span>
+        </div>
+        <a href="https://www.nedbank.co.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="absa banking finance commerce actuarial bursary mentorship">
+        <span class="opp-tag">Bursary</span>
+        <h3>Absa Group Bursary</h3>
+        <p>For students in Commerce, IT, Actuarial Science, and Finance. Includes mentorship and structured vacation work at one of SA's biggest banks.</p>
+        <div class="opp-meta">
+          <span>📅 Deadline: September annually</span>
+          <span>📊 Requirements: 65%+ average, relevant field of study</span>
+        </div>
+        <a href="https://www.absa.co.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <!-- LEARNERSHIPS -->
+      <div class="opp-card reveal" data-type="learnership" data-name="transnet learnership engineering logistics ICT stipend NQF">
+        <span class="opp-tag">Learnership</span>
+        <h3>Transnet Learnership</h3>
+        <p>Engineering, logistics, and ICT learnerships for matriculants and graduates. A monthly stipend is provided throughout the programme duration.</p>
+        <div class="opp-meta">
+          <span>📅 Applications: Posted on website</span>
+          <span>📊 Requirements: Grade 12, relevant subjects</span>
+        </div>
+        <a href="https://www.transnet.net" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="learnership" data-name="eskom learnership electricity engineering technical NQF qualification">
+        <span class="opp-tag">Learnership</span>
+        <h3>Eskom Learnership</h3>
+        <p>Technical and engineering learnerships for young South Africans. Earn a NQF-accredited qualification while gaining real work experience.</p>
+        <div class="opp-meta">
+          <span>📅 Applications: Advertised annually</span>
+          <span>📊 Requirements: Grade 12, Maths &amp; Science</span>
+        </div>
+        <a href="https://www.eskom.co.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

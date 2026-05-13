@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="resources.html" class="active">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="label">100% Free</span>
+  <h1 class="section-title">Learning Resources</h1>
+  <p class="section-sub">Study materials, past papers, and learning platforms — all free and curated for South African students.</p>
+</div>
+
+<section style="padding: 0 5% 100px;">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <!-- FILTER -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="materials">Study Materials</button>
+      <button class="filter-btn" data-filter="papers">Past Papers</button>
+      <button class="filter-btn" data-filter="platforms">Learning Platforms</button>
+      <button class="filter-btn" data-filter="tools">Study Tools</button>
+    </div>
+
+    <!-- STUDY MATERIALS -->
+    <div class="resources-category reveal">
+      <div class="resources-cat-header">
+        <span class="resources-cat-icon">📖</span>
+        <div>
+          <h2>Study Materials</h2>
+          <p>Free textbooks and notes aligned to the SA curriculum.</p>
+        </div>
+      </div>
+      <div class="opps-grid">
+
+        <div class="opp-card" data-type="materials">
+          <span class="opp-tag">Textbook</span>
+          <h3>Siyavula Textbooks <span class="caps-badge">CAPS</span></h3>
+          <p>Free, open-source Maths and Physical Sciences textbooks for Grades 10–12 aligned to the South African CAPS curriculum. Read online or download PDF.</p>
+          <a href="https://www.siyavula.com" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="materials">
+          <span class="opp-tag">Textbook</span>
+          <h3>OpenStax</h3>
+          <p>Free peer-reviewed university textbooks for Biology, Physics, Chemistry, Maths, Economics, and more. PDF and online reading available.</p>
+          <a href="https://openstax.org" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="materials">
+          <span class="opp-tag">Study Notes</span>
+          <h3>Mindset Learn <span class="caps-badge">CAPS</span></h3>
+          <p>South African educational videos and notes covering the CAPS curriculum. Perfect for Grades 10–12 across all major subjects.</p>
+          <a href="https://www.mindset.co.za" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="materials">
+          <span class="opp-tag">Notes</span>
+          <h3>E-Classroom <span class="caps-badge">CAPS</span></h3>
+          <p>Free notes, tests, and lessons for Grade 1–12 across all CAPS subjects. Built specifically for South African learners and teachers.</p>
+          <a href="https://www.e-classroom.co.za" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PAST PAPERS -->
+    <div class="resources-category reveal">
+      <div class="resources-cat-header">
+        <span class="resources-cat-icon">📝</span>
+        <div>
+          <h2>Past Papers</h2>
+          <p>The most effective exam preparation tool available. Do past papers.</p>
+        </div>
+      </div>
+      <div class="opps-grid">
+
+        <div class="opp-card" data-type="papers">
+          <span class="opp-tag">Past Papers</span>
+          <h3>DBE Past Papers — Official <span class="caps-badge">CAPS</span></h3>
+          <p>Official Department of Basic Education past exam papers and memoranda for all Grade 12 subjects. The single most important resource for exam prep.</p>
+          <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="papers">
+          <span class="opp-tag">Past Papers</span>
+          <h3>Western Cape Education Department</h3>
+          <p>WCED past papers and memos for Grades 8–12. Excellent additional source for practice alongside official DBE papers.</p>
+          <a href="https://wcedonline.westerncape.gov.za" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="papers">
+          <span class="opp-tag">Past Papers</span>
+          <h3>Grade 12 Past Papers</h3>
+          <p>South African practice tests, quizzes, and mock exams across subjects and grade levels. Track your progress and identify weak areas.</p>
+          <a href="https://www.grade12pastpapers.co.za" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LEARNING PLATFORMS -->
+    <div class="resources-category reveal">
+      <div class="resources-cat-header">
+        <span class="resources-cat-icon">🖥️</span>
+        <div>
+          <h2>Learning Platforms</h2>
+          <p>Online platforms with video lessons, courses, and interactive content.</p>
+        </div>
+      </div>
+      <div class="opps-grid">
+
+        <div class="opp-card" data-type="platforms">
+          <span class="opp-tag">Video Lessons</span>
+          <h3>Khan Academy</h3>
+          <p>Free world-class lessons in Maths, Science, History, Economics and more. Covers Grade 8 to university level with exercises and progress tracking.</p>
+          <a href="https://www.khanacademy.org" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="platforms">
+          <span class="opp-tag">Video Lessons</span>
+          <h3>YouTube — Prof Leonard</h3>
+          <p>In-depth university-level Maths lectures. Calculus, algebra, statistics — explained thoroughly and completely free.</p>
+          <a href="https://www.youtube.com/@ProfessorLeonard" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="platforms">
+          <span class="opp-tag">Platform</span>
+          <h3>Coursera (Free Audit)</h3>
+          <p>Audit top university courses from Johns Hopkins, Stanford, and more — for free. Perfect for exploring career paths before you apply.</p>
+          <a href="https://www.coursera.org" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="platforms">
+          <span class="opp-tag">Platform</span>
+          <h3>FutureLearn</h3>
+          <p>Free short courses from top universities worldwide. Great for building career skills in business, tech, health, and education.</p>
+          <a href="https://www.futurelearn.com" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STUDY TOOLS -->
+    <div class="resources-category reveal">
+      <div class="resources-cat-header">
+        <span class="resources-cat-icon">🛠</span>
+        <div>
+          <h2>Study Tools</h2>
+          <p>Apps and tools that make studying more effective and organised.</p>
+        </div>
+      </div>
+      <div class="opps-grid">
+
+        <div class="opp-card" data-type="tools">
+          <span class="opp-tag">Study Tool</span>
+          <h3>Anki Flashcards</h3>
+          <p>The world's best spaced repetition flashcard app. Free on desktop — ideal for memorising definitions, formulas, and vocabulary.</p>
+          <a href="https://apps.ankiweb.net" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="tools">
+          <span class="opp-tag">Study Tool</span>
+          <h3>Notion (Free Plan)</h3>
+          <p>Build your own study notes, databases, and revision trackers. Huge student community with free templates for all subjects.</p>
+          <a href="https://www.notion.so" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="tools">
+          <span class="opp-tag">Study Tool</span>
+          <h3>Quizlet</h3>
+          <p>Create or find study sets for any subject. Use flashcards, games, and tests to reinforce your learning. Free plan available.</p>
+          <a href="https://quizlet.com" target="_blank" class="btn btn-outline">Visit →</a>
+        </div>
+
+        <div class="opp-card" data-type="tools">
+          <span class="opp-tag">Calculator</span>
+          <h3>APS Calculator — Student Hub</h3>
+          <p>Our built-in APS calculator tells you your score instantly and matches you with career options and institutions you qualify for.</p>
+          <a href="tools.html" class="btn btn-outline">Open Tool →</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

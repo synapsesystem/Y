@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support the Vision — Student Hub</title>
+  <meta name="description" content="Help build the future of youth innovation and technology in South Africa. Support Student Hub's mission to inspire the next generation of creators and innovators.">
+  <meta name="theme-color" content="#00e676">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Support the Vision — Student Hub">
+  <meta property="og:description" content="Help build the future of youth innovation and technology. Every contribution counts.">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ================================================
+       DONATION PAGE — Aligned with Student Hub v3.0
+       Colors: --bg:#080b08  --green:#00e676  --blue:#1565c0
+       Gold accent: #f5c518   Premium card: glassmorphism
+    ================================================ */
+
+    :root {
+      --gold:      #f5c518;
+      --gold-dim:  #c9a20e;
+      --blue-deep: #0d47a1;
+      --blue-mid:  #1976d2;
+      --blue-soft: #1e3a5f;
+      --glow-g:    rgba(0,230,118,0.18);
+      --glow-b:    rgba(25,118,210,0.25);
+      --glow-gold: rgba(245,197,24,0.2);
+      --glass-bg:  rgba(255,255,255,0.04);
+      --glass-br:  rgba(255,255,255,0.08);
+    }
+
+    /* ── Sticky Donate Button ── */
+    .sticky-donate {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 900;
+      background: linear-gradient(135deg, var(--green), #00b84c);
+      color: #000;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(0,230,118,0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    .sticky-donate.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .sticky-donate:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 32px rgba(0,230,118,0.6);
+    }
+
+    /* ── HERO ── */
+    .donate-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: #080b08;
+      padding: 120px 5% 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,230,118,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,118,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridPulse 8s ease infinite;
+    }
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orbFloat 10s ease-in-out infinite;
+    }
+    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,230,118,0.12), transparent 70%); top: -100px; left: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(25,118,210,0.15), transparent 70%); bottom: -50px; right: -100px; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(245,197,24,0.08), transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -2s; }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      animation: particleDrift linear infinite;
+    }
+    @keyframes particleDrift {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+    }
+
+    .donate-hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,230,118,0.1);
+      border: 1px solid rgba(0,230,118,0.25);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: dotPulse 1.5s ease infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.6); }
+    }
+
+    .donate-hero-title {
+      font-size: clamp(34px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: #fff;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.8s ease 0.15s both;
+    }
+    .donate-hero-title .highlight-green { color: var(--green); }
+    .donate-hero-title .highlight-gold  { color: var(--gold); }
+
+    .donate-hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 640px;
+      margin: 0 auto 40px;
+      animation: fadeSlideUp 0.8s ease 0.3s both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+      animation: fadeSlideUp 0.8s ease 0.45s both;
+    }
+    .btn-donate-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--green), #00b84c);
+      color: #000;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 18px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 40px rgba(0,230,118,0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-donate-hero:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 60px rgba(0,230,118,0.6);
+    }
+    .btn-learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 18px 36px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-learn-more:hover {
+      border-color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .trust-badges {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.8s ease 0.6s both;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+    }
+    .trust-badge .badge-icon {
+      font-size: 15px;
+      filter: grayscale(0.3);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PROGRESS SECTION ── */
+    .progress-section {
+      background: linear-gradient(180deg, #080b08 0%, #0b100b 100%);
+      padding: 80px 5%;
+    }
+    .progress-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .progress-numbers {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .progress-raised {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+    }
+    .progress-goal {
+      font-size: 15px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+    }
+    .progress-bar-outer {
+      width: 100%;
+      height: 14px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--green));
+      width: 0%;
+      transition: width 2.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+      position: relative;
+    }
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 40px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+      border-radius: 100px;
+      animation: shimmer 2s ease infinite;
+    }
+    @keyframes shimmer {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .progress-stats {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .progress-stat {
+      text-align: center;
+    }
+    .progress-stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .progress-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+    .progress-urgency {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,197,24,0.1);
+      border: 1px solid rgba(245,197,24,0.2);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 50px;
+    }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      padding: 100px 5%;
+      background: #080b08;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+    }
+    .story-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .story-left {
+      position: sticky;
+      top: 100px;
+    }
+    .story-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .story-title {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .story-portrait {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--blue-soft) 0%, rgba(0,230,118,0.1) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .story-portrait::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,230,118,0.08), transparent 60%);
+    }
+    .story-portrait-emoji {
+      font-size: 100px;
+      filter: grayscale(0);
+    }
+    .story-quote-card {
+      position: absolute;
+      bottom: 20px;
+      left: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .story-quote-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .story-quote-author {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .story-right {}
+    .story-paragraph {
+      font-size: clamp(15px, 1.8vw, 17px);
+      line-height: 1.85;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 24px;
+    }
+    .story-paragraph strong {
+      color: #fff;
+      font-weight: 700;
+    }
+    .story-paragraph.intro {
+      font-size: clamp(18px, 2vw, 22px);
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+      border-left: 3px solid var(--green);
+      padding-left: 20px;
+    }
+    .story-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .story-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+    .story-list li::before {
+      content: '→';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .story-closing {
+      background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(25,118,210,0.06));
+      border: 1px solid rgba(0,230,118,0.15);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 32px;
+    }
+    .story-closing p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .story-closing p:last-child { margin-bottom: 0; }
+    .story-closing .gold-line {
+      font-size: 17px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── DONATION TIERS ── */
+    .tiers-section {
+      padding: 100px 5%;
+      background: #0b100b;
+      position: relative;
+    }
+    .tiers-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(25,118,210,0.5), transparent);
+    }
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .section-heading {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-subtext {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+    .tiers-note {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tiers-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .tier-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      transition: all 0.35s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .tier-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.02));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .tier-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,230,118,0.3);
+      box-shadow: 0 20px 60px rgba(0,230,118,0.12);
+    }
+    .tier-card:hover::before { opacity: 1; }
+
+    .tier-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245,197,24,0.06), rgba(0,0,0,0.3));
+    }
+    .tier-card.featured:hover {
+      border-color: var(--gold);
+      box-shadow: 0 20px 60px rgba(245,197,24,0.2);
+    }
+    .tier-featured-badge {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .tier-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .tier-amount {
+      font-size: clamp(32px, 4vw, 42px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .tier-card.featured .tier-amount { color: var(--gold); }
+    .tier-name {
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+    .tier-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .btn-tier {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(0,230,118,0.3);
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+    .btn-tier:hover {
+      background: var(--green);
+      color: #000;
+      border-color: var(--green);
+      box-shadow: 0 8px 24px rgba(0,230,118,0.3);
+    }
+    .tier-card.featured .btn-tier {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .tier-card.featured .btn-tier:hover {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 8px 24px rgba(245,197,24,0.3);
+    }
+
+    .tier-card.custom-tier {
+      border: 1px dashed rgba(255,255,255,0.15);
+      background: transparent;
+    }
+    .tier-card.custom-tier:hover {
+      border-color: rgba(255,255,255,0.35);
+      box-shadow: 0 20px 60px rgba(255,255,255,0.04);
+    }
+    .custom-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .custom-currency {
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(0,230,118,0.08);
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .custom-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      outline: none;
+      width: 100%;
+    }
+    .custom-input::placeholder { color: rgba(255,255,255,0.3); }
+
+    /* ── WHERE DONATIONS GO ── */
+    .allocation-section {
+      padding: 100px 5%;
+      background: #080b08;
+      position: relative;
+    }
+    .allocation-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,230,118,0.4), transparent);
+    }
+    .allocation-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+    .allocation-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      border-radius: 20px;
+      padding: 36px 28px;
+      position: relative;
+      transition: all 0.35s ease;
+      overflow: hidden;
+    }
+    .allocation-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,230,118,0.2);
+    }
+    .alloc-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      filter: blur(60px);
+      top: -80px;
+      right: -60px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .allocation-card:hover .alloc-glow { opacity: 1; }
+    .alloc-glow-green { background: var(--glow-g); }
+    .alloc-glow-blue  { background: var(--glow-b); }
+    .alloc-glow-gold  { background: var(--glow-gold); }
+
+    .alloc-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .alloc-percent {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .alloc-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .alloc-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+    }
+    .alloc-bar {
+      height: 3px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.08);
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .alloc-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--green));
+      width: 0;
+      transition: width 1.5s ease;
+    }
+
+    /* ── IMPACT ── */
+    .impact-section {
+      padding: 100px 5%;
+      background: #0b100b;
+      position: relative;
+    }
+    .impact-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(25,118,210,0.4), transparent);
+    }
+    .impact-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .impact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: all 0.35s ease;
+    }
+    .impact-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,230,118,0.25);
+      box-shadow: 0 16px 48px rgba(0,230,118,0.08);
+    }
+    .impact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0,230,118,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .impact-text-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .impact-text-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      padding: 100px 5%;
+      background: #080b08;
+      position: relative;
+    }
+    .testimonials-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,230,118,0.35), transparent);
+    }
+    .testimonials-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      border-radius: 20px;
+      padding: 36px 28px;
+      position: relative;
+      transition: all 0.35s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,230,118,0.2);
+    }
+    .testimonial-card.featured-testi {
+      border-color: rgba(245,197,24,0.25);
+      background: linear-gradient(135deg, rgba(245,197,24,0.04), rgba(0,0,0,0.2));
+    }
+    .quote-mark {
+      font-size: 64px;
+      line-height: 0.8;
+      color: var(--green);
+      opacity: 0.3;
+      font-family: Georgia, serif;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .testimonial-card.featured-testi .quote-mark {
+      color: var(--gold);
+    }
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-mid), var(--green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .testimonial-card.featured-testi .testimonial-avatar {
+      background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    }
+    .testimonial-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .testimonial-role {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+    .testimonial-stars {
+      font-size: 13px;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    /* ── PAYMENT SECTION ── */
+    .payment-section {
+      padding: 100px 5%;
+      background: #0b100b;
+      position: relative;
+    }
+    .payment-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,197,24,0.3), transparent);
+    }
+    .payment-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .payment-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .payment-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,230,118,0.25);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+    .payment-card.active-payment {
+      border-color: var(--green);
+      background: rgba(0,230,118,0.06);
+    }
+    .payment-logo {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .payment-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .payment-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .payment-detail-panel {
+      background: var(--glass-bg);
+      border: 1px solid rgba(0,230,118,0.15);
+      border-radius: 20px;
+      padding: 40px;
+      display: none;
+    }
+    .payment-detail-panel.visible {
+      display: block;
+      animation: fadeSlideUp 0.4s ease both;
+    }
+    .payment-detail-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .payment-detail-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+    }
+    .payment-info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+    .payment-info-row:last-child { border-bottom: none; }
+    .payment-info-label {
+      min-width: 100px;
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .payment-info-val {
+      font-weight: 700;
+      color: #fff;
+    }
+    .qr-placeholder {
+      width: 160px;
+      height: 160px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      margin: 24px auto 0;
+    }
+    .btn-payment-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--green), #00b84c);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-payment-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,230,118,0.4);
+    }
+
+    /* ── FOOTER OVERRIDE ── */
+    .donate-footer-mission {
+      max-width: 480px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+    .footer-secure-badges {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .secure-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 12px;
+      border-radius: 50px;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .story-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .story-left { position: static; }
+      .story-list { grid-template-columns: 1fr; }
+      .tiers-grid { grid-template-columns: repeat(2, 1fr); }
+      .sticky-donate { top: auto; bottom: 20px; right: 20px; }
+      .payment-detail-panel { padding: 24px; }
+      .payment-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas a { text-align: center; justify-content: center; }
+      .payment-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html"         onclick="closeMobileNav()">Home</a>
+  <a href="study.html"         onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html"    onclick="closeMobileNav()">CAPS Curriculum</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="tools.html"         onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html"     onclick="closeMobileNav()">Resources</a>
+  <a href="dashboard.html"     onclick="closeMobileNav()">Dashboard</a>
+  <a href="donate.html"        onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="donate.html" class="active" style="color:var(--green);">💚 Support</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user"></div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- STICKY DONATE BUTTON -->
+<a href="#donate" class="sticky-donate" id="sticky-donate" onclick="smoothScroll(event,'donate')">
+  💚 Donate Now
+</a>
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — HERO
+══════════════════════════════════════ -->
+<section class="donate-hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-orb orb-1"></div>
+    <div class="hero-bg-orb orb-2"></div>
+    <div class="hero-bg-orb orb-3"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+  </div>
+
+  <div class="donate-hero-inner">
+
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      A Mission. A Movement. A Future.
+    </div>
+
+    <h1 class="donate-hero-title">
+      Help Me Change My Future —<br>
+      And Build Something<br>
+      <span class="highlight-green">Bigger Than Myself</span>
+    </h1>
+
+    <p class="donate-hero-sub">
+      This mission is about more than one person — it's about inspiring youth, building innovation, and creating a future where ambition can become reality.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#donate" class="btn-donate-hero" onclick="smoothScroll(event,'donate')">
+        💚 Donate Now
+      </a>
+      <a href="#story" class="btn-learn-more" onclick="smoothScroll(event,'story')">
+        Learn More ↓
+      </a>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <span class="badge-icon">🔒</span>
+        Secure Payments
+      </div>
+      <div class="trust-badge">
+        <span class="badge-icon">🌍</span>
+        South Africa Based
+      </div>
+      <div class="trust-badge">
+        <span class="badge-icon">🎯</span>
+        100% Goes to the Mission
+      </div>
+      <div class="trust-badge">
+        <span class="badge-icon">⚡</span>
+        Instant Impact
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — PROGRESS TRACKER
+══════════════════════════════════════ -->
+<section class="progress-section" id="progress">
+  <div class="progress-wrap reveal">
+    <span class="section-eyebrow">Live Progress</span>
+    <div class="progress-numbers">
+      <div>
+        <div class="progress-raised" id="raised-counter">R0</div>
+        <div class="progress-goal">raised so far</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:22px;font-weight:800;color:#fff;">R20,000</div>
+        <div class="progress-goal">total goal</div>
+      </div>
+    </div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px;">
+      <span>0%</span>
+      <span id="progress-pct">12.25% funded</span>
+      <span>100%</span>
+    </div>
+
+    <div class="progress-stats">
+      <div class="progress-stat">
+        <div class="progress-stat-num" id="donor-count">47</div>
+        <div class="progress-stat-label">Supporters</div>
+      </div>
+      <div class="progress-stat">
+        <div class="progress-stat-num">R20,000</div>
+        <div class="progress-stat-label">Goal</div>
+      </div>
+      <div class="progress-stat">
+        <div class="progress-stat-num">∞</div>
+        <div class="progress-stat-label">Lives Inspired</div>
+      </div>
+    </div>
+
+    <div class="progress-urgency">
+      ⚡ Every rand brings this vision closer to reality — join 47 believers today
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — MY STORY
+══════════════════════════════════════ -->
+<section class="story-section" id="story">
+  <div class="story-inner">
+
+    <div class="story-left reveal">
+      <span class="story-label">My Story</span>
+      <h2 class="story-title">
+        Where I Come From Does Not Define<br>
+        <span style="color:var(--green);">Where I'm Going</span>
+      </h2>
+      <div class="story-portrait">
+        <span class="story-portrait-emoji">🚀</span>
+        <div class="story-quote-card">
+          <div class="story-quote-text">"Where you start does not determine how far you can go."</div>
+          <div class="story-quote-author">— The Vision Behind Student Hub</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-right">
+
+      <p class="story-paragraph intro reveal">
+        I'm not asking for donations because it's easy. I'm asking because this is one of the few real chances I have to build a better future — not just for myself, but for the people my work could inspire and impact.
+      </p>
+
+      <p class="story-paragraph reveal reveal-delay-1">
+        I come from a place where opportunities are limited, resources are scarce, and big dreams often stay dreams — not because people lack vision, but because they lack support.
+        <strong>But I refuse to let that be the end of my story.</strong>
+      </p>
+
+      <p class="story-paragraph reveal reveal-delay-2">
+        I'm building websites, learning, creating, and pushing myself every day because I believe technology can do more than change one life — it can inspire youth, create opportunities, and show future generations that <strong>where you start does not determine how far you can go.</strong>
+      </p>
+
+      <p class="story-paragraph reveal reveal-delay-2">
+        This isn't about shortcuts. This is about <strong>resilience, innovation, and the determination</strong> to build something meaningful despite difficult circumstances.
+      </p>
+
+      <p class="story-paragraph reveal reveal-delay-3" style="font-size:15px;color:rgba(255,255,255,0.65);">
+        Your donation helps me access the tools, resources, education, and opportunities I need to keep building — to keep creating projects that can inspire young minds, help future innovators, and prove that ambition backed by support can become something powerful. It helps me:
+      </p>
+
+      <ul class="story-list reveal reveal-delay-3">
+        <li>Learn and develop life-changing skills</li>
+        <li>Build real projects and innovative businesses</li>
+        <li>Access better technology and software</li>
+        <li>Create solutions for future generations</li>
+        <li>Inspire youth to believe in bigger possibilities</li>
+        <li>Build a vision that reaches beyond myself</li>
+      </ul>
+
+      <div class="story-closing reveal reveal-delay-4">
+        <p>For some, a donation may feel small. But for me, it could mean one more step away from limitation… and one more step toward building something that inspires others to rise too.</p>
+        <p class="gold-line">You're not just donating to a website. You're supporting a vision.</p>
+        <p>You're backing innovation, resilience, and the belief that one determined person can build something powerful enough to inspire many more.</p>
+        <p>If you believe in growth, resilience, innovation, and inspiring the next generation to dream bigger — <strong>your support matters more than you know.</strong></p>
+        <p style="color:var(--green);font-weight:700;margin-top:16px;">Thank you for being part of something bigger than today. 🙏</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — DONATION TIERS
+══════════════════════════════════════ -->
+<section class="tiers-section" id="donate">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Choose Your Impact</span>
+    <h2 class="section-heading">Every Rand<br>Builds the Future</h2>
+    <p class="section-subtext">No contribution is too small — every step helps build the future.</p>
+  </div>
+
+  <div class="tiers-note reveal">
+    <span>💡</span>
+    <span>Choose any amount. Every rand directly supports youth innovation and education.</span>
+  </div>
+
+  <div class="tiers-grid">
+
+    <div class="tier-card reveal" onclick="selectTier('R10', this)">
+      <span class="tier-icon">🌱</span>
+      <div class="tier-amount">R10</div>
+      <div class="tier-name">Every Vision Starts Small</div>
+      <div class="tier-desc">Plant the seed. Even the tallest trees began with one small act of belief.</div>
+      <a class="btn-tier" onclick="selectTier('R10', this.closest('.tier-card'))">Support R10</a>
+    </div>
+
+    <div class="tier-card reveal reveal-delay-1" onclick="selectTier('R25', this)">
+      <span class="tier-icon">⚡</span>
+      <div class="tier-amount">R25</div>
+      <div class="tier-name">Fuel Growth</div>
+      <div class="tier-desc">Fuel the momentum. This helps keep the tools running and the learning going.</div>
+      <a class="btn-tier" onclick="selectTier('R25', this.closest('.tier-card'))">Support R25</a>
+    </div>
+
+    <div class="tier-card reveal reveal-delay-2" onclick="selectTier('R50', this)">
+      <span class="tier-icon">🔥</span>
+      <div class="tier-amount">R50</div>
+      <div class="tier-name">Build Momentum</div>
+      <div class="tier-desc">Real momentum. Helps unlock access to better software and learning resources.</div>
+      <a class="btn-tier" onclick="selectTier('R50', this.closest('.tier-card'))">Support R50</a>
+    </div>
+
+    <div class="tier-card featured reveal reveal-delay-3" onclick="selectTier('R100', this)">
+      <div class="tier-featured-badge">⭐ Most Impactful</div>
+      <span class="tier-icon">💡</span>
+      <div class="tier-amount">R100</div>
+      <div class="tier-name">Inspire Bigger Change</div>
+      <div class="tier-desc">A major step. This powers a full week of tools, resources, and youth impact work.</div>
+      <a class="btn-tier" onclick="selectTier('R100', this.closest('.tier-card'))">Support R100</a>
+    </div>
+
+    <div class="tier-card reveal reveal-delay-4" onclick="selectTier('R250', this)">
+      <span class="tier-icon">🏆</span>
+      <div class="tier-amount">R250</div>
+      <div class="tier-name">Become a Vision Builder</div>
+      <div class="tier-desc">You're not just supporting — you're co-creating. This backs a full innovation sprint.</div>
+      <a class="btn-tier" onclick="selectTier('R250', this.closest('.tier-card'))">Support R250</a>
+    </div>
+
+    <div class="tier-card custom-tier reveal reveal-delay-4" onclick="this.querySelector('.custom-input').focus()">
+      <span class="tier-icon">✨</span>
+      <div class="tier-amount" style="font-size:26px;margin-bottom:14px;">Your Amount</div>
+      <div class="tier-name">Custom Contribution</div>
+      <div class="custom-input-wrap">
+        <span class="custom-currency">R</span>
+        <input class="custom-input" type="number" placeholder="Enter amount" min="1" id="custom-amount">
+      </div>
+      <a class="btn-tier" onclick="selectCustomTier()">Donate Custom Amount</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — WHERE DONATIONS GO
+══════════════════════════════════════ -->
+<section class="allocation-section" id="breakdown">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Full Transparency</span>
+    <h2 class="section-heading">Where Every Rand Goes</h2>
+    <p class="section-subtext">Your support is used with purpose. Here's exactly how donations fuel the mission.</p>
+  </div>
+
+  <div class="allocation-grid">
+
+    <div class="allocation-card reveal">
+      <div class="alloc-glow alloc-glow-green"></div>
+      <span class="alloc-icon">📚</span>
+      <div class="alloc-percent">35%</div>
+      <div class="alloc-title">Education & Skill Development</div>
+      <div class="alloc-desc">Online courses, certifications, tutorials, and structured learning programs that build real, marketable skills in tech and development.</div>
+      <div class="alloc-bar"><div class="alloc-bar-fill" data-width="35"></div></div>
+    </div>
+
+    <div class="allocation-card reveal reveal-delay-1">
+      <div class="alloc-glow alloc-glow-blue"></div>
+      <span class="alloc-icon">💻</span>
+      <div class="alloc-percent">30%</div>
+      <div class="alloc-title">Technology & Software</div>
+      <div class="alloc-desc">Premium development tools, software licenses, design resources, and hardware upgrades needed to build quality projects and platforms.</div>
+      <div class="alloc-bar"><div class="alloc-bar-fill" data-width="30"></div></div>
+    </div>
+
+    <div class="allocation-card reveal reveal-delay-2">
+      <div class="alloc-glow alloc-glow-gold"></div>
+      <span class="alloc-icon">🌐</span>
+      <div class="alloc-percent">20%</div>
+      <div class="alloc-title">Project & Platform Development</div>
+      <div class="alloc-desc">Hosting, domains, APIs, and infrastructure costs that keep Student Hub and future innovation projects live, fast, and free for all students.</div>
+      <div class="alloc-bar"><div class="alloc-bar-fill" data-width="20"></div></div>
+    </div>
+
+    <div class="allocation-card reveal reveal-delay-3">
+      <div class="alloc-glow alloc-glow-green"></div>
+      <span class="alloc-icon">🌟</span>
+      <div class="alloc-percent">15%</div>
+      <div class="alloc-title">Youth Inspiration Initiatives</div>
+      <div class="alloc-desc">Creating content, resources, and opportunities that directly inspire and empower South African youth to pursue technology and innovation.</div>
+      <div class="alloc-bar"><div class="alloc-bar-fill" data-width="15"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 6 — IMPACT
+══════════════════════════════════════ -->
+<section class="impact-section" id="impact">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Real-World Impact</span>
+    <h2 class="section-heading">Your Support<br>Changes Lives</h2>
+    <p class="section-subtext">Every contribution creates a ripple effect — here's the impact your support makes possible.</p>
+  </div>
+
+  <div class="impact-grid">
+
+    <div class="impact-card reveal">
+      <div class="impact-icon">🎓</div>
+      <div>
+        <div class="impact-text-title">Inspire Youth</div>
+        <div class="impact-text-desc">Show the next generation that ambition backed by support can become something world-changing.</div>
+      </div>
+    </div>
+
+    <div class="impact-card reveal reveal-delay-1">
+      <div class="impact-icon">⚙️</div>
+      <div>
+        <div class="impact-text-title">Build Innovation</div>
+        <div class="impact-text-desc">Fund the tools and time needed to create real tech projects that solve real problems.</div>
+      </div>
+    </div>
+
+    <div class="impact-card reveal reveal-delay-2">
+      <div class="impact-icon">🚀</div>
+      <div>
+        <div class="impact-text-title">Create Opportunities</div>
+        <div class="impact-text-desc">Open doors to education, mentorship, and career pathways that simply don't exist otherwise.</div>
+      </div>
+    </div>
+
+    <div class="impact-card reveal reveal-delay-3">
+      <div class="impact-icon">🖥️</div>
+      <div>
+        <div class="impact-text-title">Develop Tech Solutions</div>
+        <div class="impact-text-desc">Build platforms like Student Hub that serve thousands of students across South Africa — for free.</div>
+      </div>
+    </div>
+
+    <div class="impact-card reveal reveal-delay-4">
+      <div class="impact-icon">💪</div>
+      <div>
+        <div class="impact-text-title">Empower Future Creators</div>
+        <div class="impact-text-desc">Prove that where you start does not limit how far you can go when you have the right support.</div>
+      </div>
+    </div>
+
+    <div class="impact-card reveal reveal-delay-4" style="border-color:rgba(245,197,24,0.2);background:rgba(245,197,24,0.04);">
+      <div class="impact-icon" style="background:rgba(245,197,24,0.12);">🌍</div>
+      <div>
+        <div class="impact-text-title">Create Lasting Change</div>
+        <div class="impact-text-desc">Help prove that when potential is supported, it grows into ideas that influence communities and reshape futures.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 7 — TESTIMONIALS
+══════════════════════════════════════ -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">From Our Supporters</span>
+    <h2 class="section-heading">Believers in the<br>Mission</h2>
+    <p class="section-subtext">People who chose to back potential over circumstance.</p>
+  </div>
+
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card featured-testi reveal">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">I've seen a lot of crowdfunding campaigns. This one is different. It's not asking for charity — it's asking for belief. The level of effort and dedication that's already been put into Student Hub made my decision easy. This is exactly the kind of initiative South Africa needs.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">🌟</div>
+        <div>
+          <div class="testimonial-name">Amahle N.</div>
+          <div class="testimonial-role">Tech professional, Johannesburg</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">As someone who grew up with limited resources, I know exactly how much a little support can change everything. This mission resonated deeply with me. When potential meets opportunity, incredible things happen. I'm honoured to be part of this journey.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">💼</div>
+        <div>
+          <div class="testimonial-name">Kwame O.</div>
+          <div class="testimonial-role">Entrepreneur & Mentor, Cape Town</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Student Hub itself is proof that this person delivers. A fully functional, beautifully built platform for students — built with limited resources. Imagine what becomes possible with proper support. I donated without hesitation and encourage everyone to do the same.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">📱</div>
+        <div>
+          <div class="testimonial-name">Priya M.</div>
+          <div class="testimonial-role">Software Developer, Durban</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">The youth of South Africa deserve every chance to rise. This platform shows what determination and vision look like in action. Supporting this mission isn't charity — it's an investment in the future of our country's technology sector.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">🎯</div>
+        <div>
+          <div class="testimonial-name">Sipho D.</div>
+          <div class="testimonial-role">Educator & Youth Advocate, Pretoria</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">I donated R100 and felt R100-worth of purpose. The transparency, the story, the actual work already done — this is the real deal. One of the best decisions I've made this year was choosing to back this vision.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">⚡</div>
+        <div>
+          <div class="testimonial-name">Tayla F.</div>
+          <div class="testimonial-role">UX Designer, Stellenbosch</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-3">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">There's a generation of brilliant young South Africans who just need one break. This initiative is that break — and it's being built by one of them. Contributing wasn't a question. This is exactly the kind of story that needs to be told and supported.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">🌍</div>
+        <div>
+          <div class="testimonial-name">Marcus W.</div>
+          <div class="testimonial-role">Business Owner, Port Elizabeth</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 8 — PAYMENT OPTIONS
+══════════════════════════════════════ -->
+<section class="payment-section" id="pay">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Make Your Contribution</span>
+    <h2 class="section-heading">Choose How<br>You Want to Give</h2>
+    <p class="section-subtext">Multiple secure payment options — whatever works best for you.</p>
+  </div>
+
+  <div class="payment-inner">
+
+    <div class="payment-grid reveal">
+      <div class="payment-card" onclick="showPayment('paypal', this)">
+        <span class="payment-logo">🅿️</span>
+        <div class="payment-name">PayPal</div>
+        <div class="payment-sub">International</div>
+      </div>
+      <div class="payment-card" onclick="showPayment('yoco', this)">
+        <span class="payment-logo">💳</span>
+        <div class="payment-name">Yoco</div>
+        <div class="payment-sub">Card Payments</div>
+      </div>
+      <div class="payment-card" onclick="showPayment('snapscan', this)">
+        <span class="payment-logo">📲</span>
+        <div class="payment-name">SnapScan</div>
+        <div class="payment-sub">Scan to Pay</div>
+      </div>
+      <div class="payment-card" onclick="showPayment('qr', this)">
+        <span class="payment-logo">📷</span>
+        <div class="payment-name">QR Code</div>
+        <div class="payment-sub">Instant Scan</div>
+      </div>
+      <div class="payment-card" onclick="showPayment('eft', this)">
+        <span class="payment-logo">🏦</span>
+        <div class="payment-name">EFT / Bank</div>
+        <div class="payment-sub">Direct Transfer</div>
+      </div>
+      <div class="payment-card" onclick="showPayment('whatsapp', this)">
+        <span class="payment-logo">💬</span>
+        <div class="payment-name">WhatsApp</div>
+        <div class="payment-sub">Contact Us</div>
+      </div>
+    </div>
+
+    <!-- PAYMENT DETAIL PANELS -->
+    <div class="payment-detail-panel" id="pay-paypal">
+      <div class="payment-detail-title">💙 Donate via PayPal</div>
+      <div class="payment-detail-sub">Fast, secure international payments accepted from anywhere in the world.</div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Email</span>
+        <span class="payment-info-val">studenthub@synapsesystems.co.za</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Reference</span>
+        <span class="payment-info-val">Vision2025</span>
+      </div>
+      <a href="https://paypal.me" target="_blank" class="btn-payment-action">Open PayPal →</a>
+    </div>
+
+    <div class="payment-detail-panel" id="pay-yoco">
+      <div class="payment-detail-title">💳 Donate via Yoco</div>
+      <div class="payment-detail-sub">Secure South African card payments — Visa, Mastercard, and more.</div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Method</span>
+        <span class="payment-info-val">Yoco Payment Link</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Reference</span>
+        <span class="payment-info-val">StudentHubVision</span>
+      </div>
+      <a href="#" class="btn-payment-action">Pay via Yoco →</a>
+    </div>
+
+    <div class="payment-detail-panel" id="pay-snapscan">
+      <div class="payment-detail-title">📲 Donate via SnapScan</div>
+      <div class="payment-detail-sub">South Africa's fastest scan-to-pay experience. Open your app and scan.</div>
+      <div class="qr-placeholder">📱</div>
+      <div style="text-align:center;font-size:12px;color:rgba(255,255,255,0.4);margin-top:12px;">Scan with SnapScan app · Reference: VisionBuilder</div>
+    </div>
+
+    <div class="payment-detail-panel" id="pay-qr">
+      <div class="payment-detail-title">📷 Scan to Donate</div>
+      <div class="payment-detail-sub">Point your camera at the QR code to donate instantly from any device.</div>
+      <div class="qr-placeholder">🔳</div>
+      <div style="text-align:center;font-size:12px;color:rgba(255,255,255,0.4);margin-top:12px;">Universal QR · Works with any banking app</div>
+    </div>
+
+    <div class="payment-detail-panel" id="pay-eft">
+      <div class="payment-detail-title">🏦 Direct Bank Transfer (EFT)</div>
+      <div class="payment-detail-sub">Transfer directly to our Capitec account. Please use your name as the reference so we can confirm your support. 💚</div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Bank</span>
+        <span class="payment-info-val">Capitec Bank</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Account Name</span>
+        <span class="payment-info-val">PJ Matjie</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Account No.</span>
+        <span class="payment-info-val" style="color:var(--green);font-size:18px;letter-spacing:1px;">2303611586</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Account Type</span>
+        <span class="payment-info-val">Savings</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Branch Code</span>
+        <span class="payment-info-val">470010</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Reference</span>
+        <span class="payment-info-val">Your Name + "Vision"</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Confirm To</span>
+        <span class="payment-info-val" style="color:var(--green);">studenthub@synapsesystems.co.za</span>
+      </div>
+      <a href="https://wa.me/27677723822?text=Hi!%20I%20just%20made%20an%20EFT%20donation%20to%20support%20the%20Student%20Hub%20vision%20%F0%9F%92%9A" target="_blank" class="btn-payment-action">✅ Confirm via WhatsApp</a>
+    </div>
+
+    <div class="payment-detail-panel" id="pay-whatsapp">
+      <div class="payment-detail-title">💬 Donate via WhatsApp</div>
+      <div class="payment-detail-sub">Reach us directly on WhatsApp to arrange your contribution personally.</div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Number</span>
+        <span class="payment-info-val">+27 67 772 3822</span>
+      </div>
+      <div class="payment-info-row">
+        <span class="payment-info-label">Message</span>
+        <span class="payment-info-val">"Hi, I'd like to support the vision 💚"</span>
+      </div>
+      <a href="https://wa.me/27677723822?text=Hi!%20I'd%20like%20to%20support%20the%20Student%20Hub%20vision%20%F0%9F%92%9A" target="_blank" class="btn-payment-action">Open WhatsApp →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+
+    <p class="donate-footer-mission">
+      Student Hub is a free educational platform built to inspire South African youth to pursue technology, innovation, and education. Every contribution supports this mission and helps prove that ambition — backed by community — can change everything.
+    </p>
+
+    <div class="footer-secure-badges">
+      <div class="secure-badge">🔒 Secure Payments</div>
+      <div class="secure-badge">🇿🇦 South Africa</div>
+      <div class="secure-badge">✅ 100% Transparent</div>
+      <div class="secure-badge">💚 Mission-Driven</div>
+    </div>
+
+    <div class="footer-links" style="margin-top:24px;">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="tools.html">Tools</a>
+      <a href="resources.html">Resources</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-links" style="margin-top:12px;">
+      <a href="https://wa.me/27677723822" target="_blank">💬 WhatsApp</a>
+      <a href="mailto:studenthub@synapsesystems.co.za">📧 Email</a>
+      <a href="contact.html">✉️ Contact</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 Student Hub · Built by Synapse Systems · CAPS Aligned · Supporting Youth Innovation 🌍
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+/* ================================================
+   DONATE PAGE — Inline JS
+   Runs after script.js (which provides Auth, showToast, etc.)
+================================================ */
+
+/* ── Particles ── */
+(function spawnParticles() {
+  const container = document.getElementById('hero-particles');
+  if (!container) return;
+  const colors = ['#00e676', '#1976d2', '#f5c518', '#ffffff'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${color};
+      width: ${Math.random() * 3 + 1}px;
+      height: ${Math.random() * 3 + 1}px;
+      animation-duration: ${Math.random() * 12 + 8}s;
+      animation-delay: ${Math.random() * 10}s;
+      opacity: ${Math.random() * 0.6 + 0.2};
+    `;
+    container.appendChild(p);
+  }
+})();
+
+/* ── Scroll Reveal ── */
+(function initReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        // Also trigger alloc bars
+        const bar = entry.target.querySelector('.alloc-bar-fill');
+        if (bar) {
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+        }
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+
+/* ── Progress Bar (scroll) ── */
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  const bar = document.getElementById('progress-bar');
+  if (bar) bar.style.width = scrolled + '%';
+});
+
+/* ── Sticky Donate Button ── */
+const stickyBtn = document.getElementById('sticky-donate');
+window.addEventListener('scroll', () => {
+  if (stickyBtn) {
+    stickyBtn.classList.toggle('visible', window.scrollY > 400);
+  }
+});
+
+/* ── Progress Counter Animation ── */
+(function animateProgress() {
+  const goal   = 20000;
+  const raised = 2450;
+  const pct    = (raised / goal) * 100;
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+
+    // Animate bar
+    setTimeout(() => {
+      const fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = pct.toFixed(2) + '%';
+      const pctEl = document.getElementById('progress-pct');
+      if (pctEl) pctEl.textContent = pct.toFixed(2) + '% funded';
+    }, 300);
+
+    // Animate counter
+    let current = 0;
+    const step  = raised / 60;
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= raised) { current = raised; clearInterval(interval); }
+      const el = document.getElementById('raised-counter');
+      if (el) el.textContent = 'R' + Math.floor(current).toLocaleString('en-ZA');
+    }, 30);
+
+    // Animate donor count
+    let donors = 0;
+    const dStep = 47 / 50;
+    const dInt = setInterval(() => {
+      donors += dStep;
+      if (donors >= 47) { donors = 47; clearInterval(dInt); }
+      const el = document.getElementById('donor-count');
+      if (el) el.textContent = Math.floor(donors);
+    }, 30);
+
+  }, { threshold: 0.3 });
+
+  const progressEl = document.getElementById('progress');
+  if (progressEl) observer.observe(progressEl);
+})();
+
+/* ── Tier Selection ── */
+function selectTier(amount, card) {
+  document.querySelectorAll('.tier-card').forEach(c => {
+    c.style.borderColor = '';
+    c.style.boxShadow   = '';
+  });
+  if (card) {
+    card.style.borderColor = 'var(--green)';
+    card.style.boxShadow   = '0 0 40px rgba(0,230,118,0.2)';
+  }
+  const paySection = document.getElementById('pay');
+  if (paySection) {
+    paySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (typeof showToast === 'function') {
+    showToast('💚 ' + amount + ' selected — choose your payment method below!');
+  }
+}
+
+function selectCustomTier() {
+  const val = document.getElementById('custom-amount')?.value;
+  if (!val || isNaN(val) || Number(val) <= 0) {
+    if (typeof showToast === 'function') showToast('Please enter a valid amount.');
+    return;
+  }
+  selectTier('R' + Number(val).toLocaleString('en-ZA'), null);
+}
+
+/* ── Payment Panel Toggle ── */
+function showPayment(type, clickedCard) {
+  // Update active card
+  document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('active-payment'));
+  if (clickedCard) clickedCard.classList.add('active-payment');
+
+  // Hide all panels
+  document.querySelectorAll('.payment-detail-panel').forEach(p => p.classList.remove('visible'));
+
+  // Show selected
+  const panel = document.getElementById('pay-' + type);
+  if (panel) {
+    panel.classList.add('visible');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  }
+}
+
+/* ── Smooth Scroll ── */
+function smoothScroll(e, id) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── Allocation Bars on scroll ── */
+(function initAllocBars() {
+  const bars = document.querySelectorAll('.alloc-bar-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.dataset.width + '%';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(bar => observer.observe(bar));
+})();
+
+/* ── Init nav user ── */
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof initNavUser === 'function') initNavUser();
+});
+</script>
+</body>
+</html>

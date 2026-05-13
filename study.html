@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Guide — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="donate.html" onclick="closeMobileNav()" style="color:var(--green);">💚 Support</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="study.html" class="active">Study</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="donate.html" style="color:var(--green);">💚 Support</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="label">Study Guide</span>
+  <h1 class="section-title">Study Smarter.</h1>
+  <p class="section-sub">Proven tips, a sample timetable, and a complete exam preparation guide — built for South African students.</p>
+</div>
+
+<!-- QUICK TIPS -->
+<section style="padding: 0 5% 80px;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <span class="label">Quick Wins</span>
+      <h2 class="section-title">Study Tips That Work</h2>
+      <p class="section-sub">Short, powerful advice. Pick one today and start.</p>
+    </div>
+
+    <div class="study-tips-strip reveal">
+      <div class="study-tip-pill">📵 Phone off during study sessions</div>
+      <div class="study-tip-pill">✍️ Write notes by hand — don't just read</div>
+      <div class="study-tip-pill">🔁 Review yesterday's work before starting new content</div>
+      <div class="study-tip-pill">🧠 Test yourself — don't just re-read</div>
+      <div class="study-tip-pill">🌙 Sleep 8 hours — memory is built at night</div>
+      <div class="study-tip-pill">📍 Study in the same place daily</div>
+      <div class="study-tip-pill">🎯 Set one clear goal per session</div>
+      <div class="study-tip-pill">💧 Drink water — dehydration kills focus</div>
+    </div>
+
+    <!-- STUDY METHODS GRID -->
+    <div class="reveal" style="margin-top: 60px;">
+      <span class="label">Techniques</span>
+      <h2 class="section-title">Study Methods That Work</h2>
+      <p class="section-sub">Pick the technique that matches your learning style and commit to it.</p>
+    </div>
+    <div class="study-grid reveal">
+
+      <div class="study-card">
+        <span class="study-card-icon">🧠</span>
+        <h3>Active Recall</h3>
+        <ul>
+          <li>Test yourself instead of re-reading notes</li>
+          <li>Use flashcards or blank paper to recall facts</li>
+          <li>Answer questions before looking at the answer</li>
+          <li>Works best for exams and definitions</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">🔁</span>
+        <h3>Spaced Repetition</h3>
+        <ul>
+          <li>Revisit material at increasing intervals</li>
+          <li>Day 1 → Day 3 → Day 7 → Day 14</li>
+          <li>Use apps like Anki for automated scheduling</li>
+          <li>Best for language and memory-heavy subjects</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">✍️</span>
+        <h3>Cornell Note-Taking</h3>
+        <ul>
+          <li>Divide page: notes | cues | summary</li>
+          <li>Write cues/questions after the lecture</li>
+          <li>Summarise each page in 2–3 sentences</li>
+          <li>Review within 24 hours for retention</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">🧩</span>
+        <h3>The Feynman Technique</h3>
+        <ul>
+          <li>Explain the concept like you're teaching it</li>
+          <li>Find gaps — go back and learn those parts</li>
+          <li>Simplify until a child could understand</li>
+          <li>Forces deep understanding, not memorisation</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">📵</span>
+        <h3>Remove Distractions</h3>
+        <ul>
+          <li>Put phone on Do Not Disturb or in another room</li>
+          <li>Use site blockers like Cold Turkey or Freedom</li>
+          <li>Study in a dedicated, clutter-free space</li>
+          <li>Let others know you're in focus mode</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">🌙</span>
+        <h3>Sleep & Recovery</h3>
+        <ul>
+          <li>7–9 hours of sleep consolidates memory</li>
+          <li>Avoid all-nighters before exams</li>
+          <li>Short naps (20 min) improve focus</li>
+          <li>Exercise boosts brain performance by 20%</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE TIMETABLE -->
+<section style="padding: 0 5% 80px; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div style="max-width:1100px; margin:0 auto; padding-top: 60px;">
+    <div class="reveal">
+      <span class="label">Template</span>
+      <h2 class="section-title">Example Study Timetable</h2>
+      <p class="section-sub">Use this as a starting point. Adjust times to fit your school schedule and subjects.</p>
+    </div>
+
+    <div class="timetable-wrap reveal">
+      <div class="timetable-note">
+        💡 This is a <strong>weekly study timetable</strong> for a student writing matric. Adjust subjects based on your own weaknesses.
+      </div>
+
+      <div class="timetable-grid">
+        <div class="tt-header"></div>
+        <div class="tt-header">Mon</div>
+        <div class="tt-header">Tue</div>
+        <div class="tt-header">Wed</div>
+        <div class="tt-header">Thu</div>
+        <div class="tt-header">Fri</div>
+        <div class="tt-header">Sat</div>
+
+        <div class="tt-time">04:00–06:00</div>
+        <div class="tt-cell morning">Maths</div>
+        <div class="tt-cell morning">Physical Sci</div>
+        <div class="tt-cell morning">Maths</div>
+        <div class="tt-cell morning">Life Sciences</div>
+        <div class="tt-cell morning">Maths</div>
+        <div class="tt-cell morning">Past Papers</div>
+
+        <div class="tt-time">06:00–07:00</div>
+        <div class="tt-cell rest">Breakfast & Travel</div>
+        <div class="tt-cell rest">Breakfast & Travel</div>
+        <div class="tt-cell rest">Breakfast & Travel</div>
+        <div class="tt-cell rest">Breakfast & Travel</div>
+        <div class="tt-cell rest">Breakfast & Travel</div>
+        <div class="tt-cell rest">Rest / Exercise</div>
+
+        <div class="tt-time">07:00–14:00</div>
+        <div class="tt-cell school" style="grid-column: span 5;">School</div>
+        <div class="tt-cell morning">English / Geography</div>
+
+        <div class="tt-time">14:00–15:30</div>
+        <div class="tt-cell rest">Rest / Snack</div>
+        <div class="tt-cell rest">Rest / Snack</div>
+        <div class="tt-cell rest">Rest / Snack</div>
+        <div class="tt-cell rest">Rest / Snack</div>
+        <div class="tt-cell rest">Rest / Snack</div>
+        <div class="tt-cell rest">Rest / Family</div>
+
+        <div class="tt-time">15:30–18:00</div>
+        <div class="tt-cell evening">English</div>
+        <div class="tt-cell evening">Geography</div>
+        <div class="tt-cell evening">Accounting</div>
+        <div class="tt-cell evening">Physical Sci</div>
+        <div class="tt-cell evening">Review Week</div>
+        <div class="tt-cell morning">Revision</div>
+
+        <div class="tt-time">18:00–19:00</div>
+        <div class="tt-cell rest" style="grid-column: span 6;">Dinner & Family Time</div>
+
+        <div class="tt-time">19:00–21:00</div>
+        <div class="tt-cell evening">Life Sciences</div>
+        <div class="tt-cell evening">Maths Practice</div>
+        <div class="tt-cell evening">English Writing</div>
+        <div class="tt-cell evening">Past Papers</div>
+        <div class="tt-cell rest">Free / Wind Down</div>
+        <div class="tt-cell rest">Free</div>
+
+        <div class="tt-time">21:00+</div>
+        <div class="tt-cell sleep" style="grid-column: span 6;">Sleep — Aim for 8 hours 🌙</div>
+      </div>
+
+      <div class="timetable-legend">
+        <span class="legend-item morning">Morning Study</span>
+        <span class="legend-item evening">Afternoon/Evening Study</span>
+        <span class="legend-item school">School</span>
+        <span class="legend-item rest">Rest / Break</span>
+        <span class="legend-item sleep">Sleep</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM PREP GUIDE -->
+<section style="padding: 60px 5% 100px;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <span class="label">Exam Season</span>
+      <h2 class="section-title">How to Prepare for Exams</h2>
+      <p class="section-sub">A step-by-step plan for the weeks before your exams.</p>
+    </div>
+
+    <div class="exam-prep-timeline reveal">
+
+      <div class="exam-phase">
+        <div class="exam-phase-badge">6 Weeks Out</div>
+        <div class="exam-phase-content">
+          <h3>📋 Plan & Organise</h3>
+          <ul>
+            <li>Get your exam timetable and write it somewhere visible</li>
+            <li>List all subjects and identify your weakest areas first</li>
+            <li>Build your study timetable (use the template above)</li>
+            <li>Gather past papers for every subject you're writing</li>
+            <li>Create a clean, distraction-free study space</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exam-phase">
+        <div class="exam-phase-badge">4 Weeks Out</div>
+        <div class="exam-phase-content">
+          <h3>📚 Content Review</h3>
+          <ul>
+            <li>Work through your notes subject by subject</li>
+            <li>Make summary sheets — one page per topic</li>
+            <li>Focus on concepts you don't fully understand</li>
+            <li>Watch explanatory videos for difficult sections</li>
+            <li>Ask teachers to explain things you're stuck on</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exam-phase">
+        <div class="exam-phase-badge">2 Weeks Out</div>
+        <div class="exam-phase-content">
+          <h3>📝 Practice Under Pressure</h3>
+          <ul>
+            <li>Start doing past papers under timed conditions</li>
+            <li>Mark your own work using the memo — be honest</li>
+            <li>Identify patterns in what questions come up</li>
+            <li>Redo questions you got wrong until you get them right</li>
+            <li>Focus on mark allocation — know where marks live</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exam-phase">
+        <div class="exam-phase-badge">1 Week Out</div>
+        <div class="exam-phase-content">
+          <h3>🔁 Revision & Consolidation</h3>
+          <ul>
+            <li>Review your summary sheets — not full notes</li>
+            <li>Do one final past paper per subject</li>
+            <li>Get 8 hours of sleep every night this week</li>
+            <li>Eat properly — your brain needs fuel</li>
+            <li>No late nights — they hurt more than they help</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exam-phase">
+        <div class="exam-phase-badge">Day Before</div>
+        <div class="exam-phase-content">
+          <h3>😌 Rest & Prepare</h3>
+          <ul>
+            <li>Light revision only — no new content</li>
+            <li>Pack your bag: pen, ID, exam number, water</li>
+            <li>Sleep early — at least 8 hours</li>
+            <li>Eat a good breakfast before the exam</li>
+            <li>Arrive early — settle your nerves before it starts</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EXAM DAY TIPS -->
+    <div class="exam-day-box reveal">
+      <h3>📌 On Exam Day</h3>
+      <div class="exam-day-grid">
+        <div class="exam-day-tip"><span>✅</span><p>Read ALL questions before you start answering</p></div>
+        <div class="exam-day-tip"><span>✅</span><p>Manage your time — don't spend too long on one question</p></div>
+        <div class="exam-day-tip"><span>✅</span><p>Answer what you know first, then tackle harder questions</p></div>
+        <div class="exam-day-tip"><span>✅</span><p>Show all working in Maths — you get marks for method</p></div>
+        <div class="exam-day-tip"><span>✅</span><p>Check your answers with remaining time</p></div>
+        <div class="exam-day-tip"><span>✅</span><p>Stay calm — breathe deeply if you feel panicked</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
