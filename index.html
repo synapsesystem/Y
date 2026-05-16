@@ -1,534 +1,457 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arugula Experience · Hoedspruit</title>
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Master of Masters — Mpumalanga's #1 Contractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800;900&family=Inconsolata:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
-  <!-- Custom cursor -->
-  <div class="cd" id="cd"></div>
-  <div class="cr" id="cr"></div>
-
-  <!-- Background particle canvas -->
-  <canvas id="bc"></canvas>
-
-  <!-- ── NAV ── -->
-  <nav id="nav">
-    <div class="nl">
-      <span class="dot"></span>Arugula <em>Experience</em>
-    </div>
-    <ul class="nv">
-      <li><a href="#about">Story</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#atmosphere">Atmosphere</a></li>
-      <li><a href="#visit">Visit</a></li>
-      <li><a href="#book" class="nc">Reserve</a></li>
-    </ul>
-  </nav>
-
-  <!-- ── HERO ── -->
-  <section class="hero" id="hero">
-    <div class="hp" id="hp"></div>
-
-    <!-- Parallax bushveld SVG layers -->
-    <svg class="bf" id="bf" viewBox="0 0 1440 280" fill="none" preserveAspectRatio="none">
-      <path d="M0 280V160Q60 130 100 90Q120 70 130 60L133 0 136 60Q150 45 170 40Q190 35 200 45L205 10 208 45Q230 25 260 30L260 160Q310 140 360 130Q390 115 420 90L425 20 428 90Q455 70 480 75L480 160Q530 140 570 130L570 200Q620 180 660 165Q690 148 720 120L725 40 728 120Q760 100 790 105L790 180Q840 160 880 145Q910 128 940 100L945 20 948 100Q980 80 1010 85L1010 165Q1060 145 1100 130L1100 185Q1150 165 1190 150Q1220 135 1250 108L1255 28 1258 108Q1290 88 1320 93L1320 165Q1370 145 1410 135L1410 195 1440 185 1440 280Z" fill="rgba(107,140,94,.4)"/>
-    </svg>
-    <svg class="bm" id="bm" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none">
-      <path d="M0 220V130Q40 110 70 80Q85 65 92 55L95 5 98 55Q115 38 140 35Q162 32 172 44L177 8 180 44Q205 22 238 28L238 130Q280 110 320 98Q352 82 378 56L383 12 386 56Q410 36 440 42L440 138Q490 118 530 105L530 178Q575 155 612 138Q640 120 668 94L673 22 676 94Q705 74 732 80L732 155Q778 133 818 118L818 178Q865 155 904 138Q930 118 958 90L963 18 966 90Q998 70 1028 76L1028 155Q1074 133 1114 118L1114 175Q1155 153 1192 136Q1218 118 1244 90L1249 18 1252 90Q1280 70 1310 76L1310 155Q1356 133 1400 120L1400 178 1440 165 1440 220Z" fill="rgba(43,29,14,.7)"/>
-    </svg>
-    <svg class="bn" id="bn" viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none">
-      <path d="M0 160V80Q50 55 90 30Q110 18 118 10L121 0 124 10Q145 0 175 5Q200 8 210 22L215 0 218 22Q248 5 280 10L280 80Q340 55 390 40L390 100Q440 75 490 60L490 130Q560 105 610 88L610 160H0Z" fill="rgba(23,15,7,.95)"/>
-      <path d="M600 160V100Q650 75 700 55Q730 40 755 25L758 0 761 25Q790 8 820 12Q848 15 860 30L865 5 868 30Q900 10 935 18L935 100Q990 75 1040 58L1040 130Q1100 105 1150 88L1150 145Q1210 120 1260 100L1260 160H600Z" fill="rgba(23,15,7,.95)"/>
-    </svg>
-
-    <div class="hc">
-      <div class="hk">Hoedspruit · Limpopo · South Africa</div>
-      <h1 class="ht">
-        Where Bushveld<br>
-        <span class="it">Meets</span> <span class="st">Craft</span>
-      </h1>
-      <div class="hb">
-        <p class="hd">Nestled within Zandspruit Estate, Arugula Experience invites you to dine beneath the open African sky — where the wild becomes your backdrop and every plate tells a story of the land.</p>
-        <a href="#book" class="mb"><span class="bg2"></span>Reserve a Table</a>
-      </div>
-    </div>
-
-    <div class="hbdg">
-      <div class="bs">★★★★★</div>
-      <div class="bsc">4<sup>.5</sup></div>
-      <div class="bsb">129 Google Reviews</div>
-    </div>
-
-    <div class="sc2">
-      <div class="sb"></div>
-      <span>Discover</span>
-    </div>
-  </section>
-
-  <!-- ── MARQUEE ── -->
-  <div class="mq" aria-hidden="true">
-    <div class="mt" id="mt">
-      <span>Outdoor Seating</span><span class="sep">✦</span>
-      <span>Great Cocktails</span><span class="sep">✦</span>
-      <span>Vegan Options</span><span class="sep">✦</span>
-      <span>Bushveld Views</span><span class="sep">✦</span>
-      <span>Zandspruit Estate</span><span class="sep">✦</span>
-      <span>Hoedspruit 1380</span><span class="sep">✦</span>
-      <span>Outdoor Seating</span><span class="sep">✦</span>
-      <span>Great Cocktails</span><span class="sep">✦</span>
-      <span>Vegan Options</span><span class="sep">✦</span>
-      <span>Bushveld Views</span><span class="sep">✦</span>
-      <span>Zandspruit Estate</span><span class="sep">✦</span>
-      <span>Hoedspruit 1380</span><span class="sep">✦</span>
-    </div>
-  </div>
-
-  <!-- ── ABOUT ── -->
-  <section class="ab" id="about">
-    <div class="at">
-      <div class="ey rv">Our Story</div>
-      <h2 class="rv d1">A Taste of the <em>Wild</em></h2>
-      <p class="rv d2">Arugula Experience is more than a restaurant — it's a sensory immersion into the heart of the Limpopo bushveld. Our chefs draw inspiration from the surrounding landscape, crafting dishes that honour local flavours with refined, contemporary craft.</p>
-      <p class="rv d2">Whether you're watching a golden sunset over the savanna or sharing cocktails as the bush comes alive at dusk, every visit becomes a memory worth keeping.</p>
-      <div class="pr rv d3">
-        <div class="pl">🌿 Outdoor Seating</div>
-        <div class="pl">🍹 Craft Cocktails</div>
-        <div class="pl">🥗 Vegan Options</div>
-        <div class="pl">🌅 Sunset Views</div>
-      </div>
-    </div>
-
-    <!-- CSS / SVG illustration mosaic -->
-    <div class="mo rv d2">
-
-      <!-- Cell 1: Golden Hour (wide) -->
-      <div class="mc">
-        <div class="mi" style="background:radial-gradient(ellipse at 50% 60%,rgba(200,152,42,.25) 0%,rgba(23,15,7,.9) 80%)">
-          <svg width="100%" height="100%" viewBox="0 0 500 250" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-            <defs>
-              <radialGradient id="s1" cx="50%" cy="55%" r="30%">
-                <stop offset="0%"   stop-color="rgba(200,152,42,.7)"/>
-                <stop offset="100%" stop-color="transparent"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="250" cy="140" rx="80" ry="80" fill="url(#s1)"/>
-            <circle  cx="250" cy="140" r="28" fill="rgba(200,152,42,.5)"/>
-            <circle  cx="250" cy="140" r="14" fill="rgba(228,184,74,.7)"/>
-            <rect x="0" y="185" width="500" height="65" fill="rgba(23,15,7,.8)"/>
-            <rect x="40"  y="100" width="5" height="85" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="42"  cy="92"  rx="28" ry="20" fill="rgba(10,7,3,.95)"/>
-            <rect x="80"  y="130" width="3" height="55" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="81"  cy="124" rx="20" ry="16" fill="rgba(10,7,3,.95)"/>
-            <rect x="380" y="90"  width="6" height="95" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="383" cy="80"  rx="36" ry="26" fill="rgba(10,7,3,.95)"/>
-            <rect x="430" y="120" width="4" height="65" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="432" cy="112" rx="24" ry="18" fill="rgba(10,7,3,.95)"/>
-          </svg>
-          <div class="cl">Golden Hour</div>
-        </div>
-      </div>
-
-      <!-- Cell 2: Terrace Dining -->
-      <div class="mc">
-        <div class="mi" style="background:linear-gradient(160deg,rgba(43,29,14,.96) 0%,rgba(107,140,94,.1) 100%)">
-          <svg width="100%" height="100%" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-            <rect x="40"  y="140" width="160" height="8"  rx="2" fill="rgba(200,152,42,.35)"/>
-            <rect x="48"  y="148" width="4"   height="60" fill="rgba(139,102,64,.5)"/>
-            <rect x="188" y="148" width="4"   height="60" fill="rgba(139,102,64,.5)"/>
-            <rect x="25"  y="155" width="28"  height="18" rx="2" fill="rgba(107,140,94,.3)"/>
-            <rect x="188" y="155" width="28"  height="18" rx="2" fill="rgba(107,140,94,.3)"/>
-            <rect x="118" y="128" width="3"   height="14" fill="rgba(242,234,216,.6)"/>
-            <circle cx="119" cy="124" r="4" fill="rgba(228,184,74,.9)"/>
-            <circle cx="80"  cy="40"  r="1.5" fill="rgba(242,234,216,.6)"/>
-            <circle cx="140" cy="25"  r="1"   fill="rgba(242,234,216,.4)"/>
-            <circle cx="200" cy="55"  r="1.5" fill="rgba(242,234,216,.5)"/>
-          </svg>
-          <div class="cl">Terrace Dining</div>
-        </div>
-      </div>
-
-      <!-- Cell 3: Cocktail -->
-      <div class="mc">
-        <div class="mi" style="background:radial-gradient(ellipse at 40% 50%,rgba(168,196,204,.15) 0%,rgba(23,15,7,.97) 70%)">
-          <svg width="100%" height="100%" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-            <polygon points="80,60 160,60 130,160 110,160" fill="rgba(168,196,204,.2)" stroke="rgba(168,196,204,.35)" stroke-width="1.5"/>
-            <polygon points="95,110 145,110 130,160 110,160" fill="rgba(200,152,42,.35)"/>
-            <rect x="115" y="160" width="10" height="55" fill="rgba(168,196,204,.25)"/>
-            <rect x="98"  y="213" width="44" height="5"  rx="2" fill="rgba(168,196,204,.25)"/>
-            <rect x="152" y="48"  width="4"  height="120" rx="2" fill="rgba(107,140,94,.6)" transform="rotate(-12 152 48)"/>
-            <rect x="84"  y="88"  width="8"  height="8"  rx="1" fill="rgba(242,234,216,.12)" transform="rotate(20 84 88)"/>
-          </svg>
-          <div class="cl">Bushveld Sunset Cocktail</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── STATS ── -->
-  <div class="sb2">
-    <div class="si rv">
-      <span class="sn" data-target="4.5" data-dec="1">0</span>
-      <span class="sl">Google Rating</span>
-    </div>
-    <div class="si rv d1">
-      <span class="sn" data-target="129" data-suf="+">0</span>
-      <span class="sl">Happy Reviews</span>
-    </div>
-    <div class="si rv d2">
-      <span class="sn" data-target="3" data-suf=" yrs">0</span>
-      <span class="sl">Open Since 2022</span>
-    </div>
-    <div class="si rv d3">
-      <span class="sn" data-target="100" data-suf="%">0</span>
-      <span class="sl">Al Fresco Dining</span>
-    </div>
-  </div>
-
-  <!-- ── MENU ── -->
-  <section class="ms" id="menu">
-    <div class="mh rv">
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">M²</div>
       <div>
-        <div class="ey">Our Kitchen</div>
-        <h2>From the <em>Heart</em></h2>
+        <div class="nav-logo-name">Master of Masters</div>
+        <div class="nav-logo-sub">General Construction · Est. 2011</div>
       </div>
-      <a href="#">View Full Menu →</a>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
     </div>
+    <button class="nav-cta" onclick="wa('Hello! I would like to get a free quote from Master of Masters.')">Get Free Quote</button>
+    <button class="nav-burger" id="burger" onclick="toggleMenu()">&#9776;</button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <button onclick="wa('Hello! I would like to get a free quote from Master of Masters.')">Get Free Quote</button>
+  </div>
+</nav>
 
-    <div class="mg">
-
-      <div class="fc rv">
-        <div class="fi">
-          <div class="ff"><div class="fic">🥗</div><div class="fca">Garden Fresh</div><div class="fn">Wild Arugula Salad</div><div class="fp">R 145</div></div>
-          <div class="fb"><div class="fca">Garden Fresh</div><div class="fn">Wild Arugula Salad</div><p>Foraged greens, roasted bush tomatoes, toasted seeds and citrus-tahini dressing — fresh from our estate garden.</p><div class="fp">R 145</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv d1">
-        <div class="fi">
-          <div class="ff"><div class="fic">🍹</div><div class="fca">Signature Cocktails</div><div class="fn">Bushveld Sunset</div><div class="fp">R 95</div></div>
-          <div class="fb"><div class="fca">Signature Cocktails</div><div class="fn">Bushveld Sunset</div><p>Amarula, fresh mango, passion fruit and rooibos syrup over crushed ice — served as the sky turns gold.</p><div class="fp">R 95</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv d2">
-        <div class="fi">
-          <div class="ff"><div class="fic">🍖</div><div class="fca">From the Grill</div><div class="fn">Game Schnitzel</div><div class="fp">R 210</div></div>
-          <div class="fb"><div class="fca">From the Grill</div><div class="fn">Game Schnitzel</div><p>Crispy pan-fried venison with roasted butternut purée, garden herbs and charred lemon. A bushveld classic.</p><div class="fp">R 210</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv">
-        <div class="fi">
-          <div class="ff"><div class="fic">🌿</div><div class="fca">Plant-Based</div><div class="fn">Marogo Gnocchi</div><div class="fp">R 165</div></div>
-          <div class="fb"><div class="fca">Plant-Based</div><div class="fn">Marogo Gnocchi</div><p>Hand-rolled wild spinach gnocchi, roasted garlic, brown butter, sage and Parmesan crisps.</p><div class="fp">R 165</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv d1">
-        <div class="fi">
-          <div class="ff"><div class="fic">🐟</div><div class="fca">From the Water</div><div class="fn">Limpopo Trout</div><div class="fp">R 195</div></div>
-          <div class="fb"><div class="fca">From the Water</div><div class="fn">Limpopo Trout</div><p>Pan-seared river trout, caperberry salsa verde, whipped potato and garden herb oil.</p><div class="fp">R 195</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv d2">
-        <div class="fi">
-          <div class="ff"><div class="fic">🍮</div><div class="fca">To Finish</div><div class="fn">Marula Panna Cotta</div><div class="fp">R 85</div></div>
-          <div class="fb"><div class="fca">To Finish</div><div class="fn">Marula Panna Cotta</div><p>Silky vanilla panna cotta with marula fruit coulis, honeycomb crumble and edible wildflowers.</p><div class="fp">R 85</div></div>
-        </div>
-      </div>
-
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge reveal">&#127477;&#127462; Mpumalanga's Most Trusted Contractor · Est. 2011</div>
+    <h1 class="hero-h1 reveal">
+      <span class="block">Built Right.</span>
+      <span class="block green">Done Right.</span>
+      <span class="block">Every Time.</span>
+    </h1>
+    <p class="hero-p reveal">From solar systems and electrical work to plumbing, construction, security, aircon and refrigeration — one certified team handles everything. One call. One invoice. Quality guaranteed.</p>
+    <div class="hero-btns reveal">
+      <button class="btn-primary" onclick="wa('Hello! I would like to get a free quote from Master of Masters.')">&#128222; WhatsApp for Free Quote</button>
+      <a href="#services" class="btn-outline">View Our Services &#8595;</a>
     </div>
-  </section>
-
-  <!-- ── ATMOSPHERE ── -->
-  <section class="as" id="atmosphere">
-    <div class="aw">
-      <canvas class="ac" id="ac"></canvas>
-      <div class="ao"></div>
+    <div class="hero-trust reveal">
+      <div class="trust-item"><span class="trust-num">14+</span><span class="trust-label">Years in Business</span></div>
+      <div class="trust-div"></div>
+      <div class="trust-item"><span class="trust-num">500+</span><span class="trust-label">Happy Clients</span></div>
+      <div class="trust-div"></div>
+      <div class="trust-item"><span class="trust-num">7</span><span class="trust-label">Services Offered</span></div>
+      <div class="trust-div"></div>
+      <div class="trust-item"><span class="trust-num">COC</span><span class="trust-label">Certified &amp; Registered</span></div>
     </div>
-    <div class="acp">
-      <div class="ey rv">The Experience</div>
-      <h2 class="rv d1">Dine Under the <em>Open Sky</em></h2>
-      <p class="rv d2">Our open-air terrace offers sweeping views across Zandspruit Estate — a living canvas of acacia, marula and wild savanna grass that shifts with every hour of light.</p>
-      <p class="rv d2">As afternoon fades to dusk, the bushveld transforms around you. The sounds of the wild become your soundtrack. This is dining as it was meant to be.</p>
-      <ul class="fl rv d3">
-        <li><span class="nm">01</span>Panoramic outdoor terrace seating</li>
-        <li><span class="nm">02</span>Sundown cocktail hour from 3:30 pm</li>
-        <li><span class="nm">03</span>Private bush dining available</li>
-        <li><span class="nm">04</span>Fully vegan-friendly menu options</li>
-        <li><span class="nm">05</span>Kitchen closes at 4:30 pm daily</li>
-      </ul>
-    </div>
-  </section>
+  </div>
+  <div class="hero-scroll-hint">&#8595; Scroll to explore</div>
+</section>
 
-  <!-- ── GALLERY ── -->
-  <section class="gs" id="gallery">
-    <div class="gl rv">
-      <div class="ey">Gallery</div>
-    </div>
-    <div class="gt" id="gt">
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label reveal">What We Do</div>
+    <h2 class="section-title reveal">Our <span class="green">Services</span></h2>
+    <p class="section-sub reveal">Every service delivered by certified professionals. OFO Code 671101 · SAQA ID 91761</p>
 
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 50% 40%,rgba(200,152,42,.3) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <defs><radialGradient id="g1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(200,152,42,.35)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
-          <ellipse cx="160" cy="165" rx="110" ry="110" fill="url(#g1)"/>
-          <circle cx="160" cy="165" r="38" fill="rgba(200,152,42,.5)"/>
-          <circle cx="160" cy="165" r="20" fill="rgba(228,184,74,.8)"/>
-          <rect x="0" y="300" width="320" height="120" fill="rgba(15,10,4,.95)"/>
-          <rect x="30" y="210" width="5" height="90" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="32" cy="200" rx="32" ry="22" fill="rgba(10,7,3,.95)"/>
-          <rect x="240" y="195" width="6" height="105" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="243" cy="183" rx="40" ry="28" fill="rgba(10,7,3,.95)"/>
-        </svg>
-        <div class="gcl">Golden Hour</div>
-      </div></div>
+    <div class="svc-grid">
 
-      <div class="gc"><div class="gci" style="background:linear-gradient(160deg,rgba(43,29,14,.96) 0%,rgba(107,140,94,.1) 100%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="40" y="240" width="240" height="10" rx="3" fill="rgba(200,152,42,.35)"/>
-          <rect x="50" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="265" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="80" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="205" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="155" y="218" width="3" height="22" rx="1" fill="rgba(242,234,216,.5)"/>
-          <circle cx="156" cy="214" r="5" fill="rgba(228,184,74,.9)"/>
-          <circle cx="80"  cy="60"  r="1.5" fill="rgba(242,234,216,.6)"/>
-          <circle cx="200" cy="80"  r="1.5" fill="rgba(242,234,216,.5)"/>
-        </svg>
-        <div class="gcl">Terrace by Night</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 40% 50%,rgba(168,196,204,.15) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <polygon points="100,80 220,80 185,200 135,200" fill="rgba(168,196,204,.2)" stroke="rgba(168,196,204,.35)" stroke-width="1.5"/>
-          <polygon points="115,130 205,130 187,200 133,200" fill="rgba(200,152,42,.35)"/>
-          <rect x="153" y="200" width="14" height="80" fill="rgba(168,196,204,.25)"/>
-          <rect x="125" y="278" width="70" height="6"  rx="2" fill="rgba(168,196,204,.25)"/>
-          <rect x="205" y="65"  width="4"  height="135" rx="2" fill="rgba(107,140,94,.6)" transform="rotate(-12 205 65)"/>
-        </svg>
-        <div class="gcl">Signature Cocktails</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 55% 45%,rgba(139,102,64,.25) 0%,rgba(23,15,7,.97) 65%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <ellipse cx="160" cy="220" rx="90" ry="84" fill="rgba(242,234,216,.05)" stroke="rgba(242,234,216,.12)" stroke-width="1"/>
-          <ellipse cx="160" cy="220" rx="46" ry="40" fill="rgba(139,102,64,.45)"/>
-          <ellipse cx="148" cy="212" rx="18" ry="15" fill="rgba(107,140,94,.55)"/>
-          <ellipse cx="174" cy="228" rx="12" ry="10" fill="rgba(200,152,42,.5)"/>
-          <rect x="218" y="158" width="2" height="74" rx="1" fill="rgba(242,234,216,.18)"/>
-        </svg>
-        <div class="gcl">Game Schnitzel</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(135deg,rgba(107,140,94,.12) 0%,rgba(23,15,7,.97) 80%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="0" y="250" width="320" height="170" fill="rgba(23,15,7,.9)"/>
-          <rect x="88" y="170" width="7" height="80" fill="rgba(30,20,10,.9)"/>
-          <ellipse cx="91" cy="155" rx="55" ry="22" fill="rgba(15,10,4,.9)"/>
-          <ellipse cx="60" cy="165" rx="30" ry="14" fill="rgba(15,10,4,.85)"/>
-          <ellipse cx="125" cy="162" rx="35" ry="15" fill="rgba(15,10,4,.85)"/>
-          <rect x="220" y="210" width="4" height="40" fill="rgba(30,20,10,.8)"/>
-          <ellipse cx="222" cy="204" rx="24" ry="12" fill="rgba(15,10,4,.85)"/>
-          <circle cx="120" cy="20" r="1.5" fill="rgba(242,234,216,.6)"/>
-          <circle cx="250" cy="30" r="1"   fill="rgba(242,234,216,.5)"/>
-        </svg>
-        <div class="gcl">Bushveld Panorama</div>
-      </div></div>
-
-      <!-- Duplicates for seamless loop -->
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 50% 40%,rgba(200,152,42,.3) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <defs><radialGradient id="g1b" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(200,152,42,.35)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
-          <ellipse cx="160" cy="165" rx="110" ry="110" fill="url(#g1b)"/>
-          <circle cx="160" cy="165" r="38" fill="rgba(200,152,42,.5)"/>
-          <circle cx="160" cy="165" r="20" fill="rgba(228,184,74,.8)"/>
-          <rect x="0" y="300" width="320" height="120" fill="rgba(15,10,4,.95)"/>
-          <rect x="30" y="210" width="5" height="90" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="32" cy="200" rx="32" ry="22" fill="rgba(10,7,3,.95)"/>
-          <rect x="240" y="195" width="6" height="105" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="243" cy="183" rx="40" ry="28" fill="rgba(10,7,3,.95)"/>
-        </svg>
-        <div class="gcl">Golden Hour</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(160deg,rgba(43,29,14,.96) 0%,rgba(107,140,94,.1) 100%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="40" y="240" width="240" height="10" rx="3" fill="rgba(200,152,42,.35)"/>
-          <rect x="50" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="265" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="80" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="205" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="155" y="218" width="3" height="22" rx="1" fill="rgba(242,234,216,.5)"/>
-          <circle cx="156" cy="214" r="5" fill="rgba(228,184,74,.9)"/>
-        </svg>
-        <div class="gcl">Terrace by Night</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 40% 50%,rgba(168,196,204,.15) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <polygon points="100,80 220,80 185,200 135,200" fill="rgba(168,196,204,.2)" stroke="rgba(168,196,204,.35)" stroke-width="1.5"/>
-          <polygon points="115,130 205,130 187,200 133,200" fill="rgba(200,152,42,.35)"/>
-          <rect x="153" y="200" width="14" height="80" fill="rgba(168,196,204,.25)"/>
-          <rect x="125" y="278" width="70" height="6"  rx="2" fill="rgba(168,196,204,.25)"/>
-        </svg>
-        <div class="gcl">Signature Cocktails</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(135deg,rgba(107,140,94,.12) 0%,rgba(23,15,7,.97) 80%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="0" y="250" width="320" height="170" fill="rgba(23,15,7,.9)"/>
-          <rect x="88" y="170" width="7" height="80" fill="rgba(30,20,10,.9)"/>
-          <ellipse cx="91" cy="155" rx="55" ry="22" fill="rgba(15,10,4,.9)"/>
-          <ellipse cx="60" cy="165" rx="30" ry="14" fill="rgba(15,10,4,.85)"/>
-          <circle cx="120" cy="20" r="1.5" fill="rgba(242,234,216,.6)"/>
-          <circle cx="250" cy="30" r="1"   fill="rgba(242,234,216,.5)"/>
-        </svg>
-        <div class="gcl">Bushveld Panorama</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 55% 45%,rgba(139,102,64,.25) 0%,rgba(23,15,7,.97) 65%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <ellipse cx="160" cy="220" rx="90" ry="84" fill="rgba(242,234,216,.05)" stroke="rgba(242,234,216,.12)" stroke-width="1"/>
-          <ellipse cx="160" cy="220" rx="46" ry="40" fill="rgba(139,102,64,.45)"/>
-          <ellipse cx="148" cy="212" rx="18" ry="15" fill="rgba(107,140,94,.55)"/>
-          <ellipse cx="174" cy="228" rx="12" ry="10" fill="rgba(200,152,42,.5)"/>
-        </svg>
-        <div class="gcl">Game Schnitzel</div>
-      </div></div>
-
-    </div>
-  </section>
-
-  <!-- ── VISIT ── -->
-  <section class="vs" id="visit">
-    <div class="ey rv">Plan Your Visit</div>
-    <h2 class="rv d1">Come Find <em>Us</em></h2>
-    <div class="vg">
-
-      <div class="vc rv">
-        <div class="vi">📍</div>
-        <h3>Location</h3>
-        <address>
-          Stand 1426<br>
-          Zandspruit Estate<br>
-          Hoedspruit, 1380<br>
-          Limpopo, South Africa
-        </address>
+      <div class="svc-card featured reveal" onclick="wa('Hello! I would like a quote for Solar Systems installation.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap green-bg">
+            <span class="svc-icon">&#9728;&#65039;</span>
+          </div>
+          <div class="svc-badge">Most Popular</div>
+        </div>
+        <h3 class="svc-title">Solar Systems</h3>
+        <p class="svc-desc">Complete solar PV systems — supply, installation and commissioning. Grid-tied, hybrid and off-grid solutions. Cut your electricity bill by up to 90%.</p>
+        <ul class="svc-list">
+          <li>Solar panels &amp; inverters</li>
+          <li>Battery backup systems</li>
+          <li>Grid-tied &amp; off-grid</li>
+          <li>Solar geysers</li>
+        </ul>
+        <div class="svc-cta">Get a Solar Quote <span>&#8594;</span></div>
       </div>
 
-      <div class="vc rv d1">
-        <div class="vi">🕐</div>
-        <h3>Hours</h3>
-        <p>
-          Restaurant: <span class="hl">Open · Closes 5 pm</span><br>
-          Kitchen: <span class="hl">Open · Closes 4:30 pm</span><br><br>
-          Sundown cocktails from 3:30 pm.<br>
-          Last seating at 4:00 pm daily.
-        </p>
+      <div class="svc-card reveal d1" onclick="wa('Hello! I would like a quote for Electrical work.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap">
+            <span class="svc-icon">&#9889;</span>
+          </div>
+        </div>
+        <h3 class="svc-title">Electrical</h3>
+        <p class="svc-desc">Full electrical installations, fault finding, appliance repairs and COC certification issued on every job.</p>
+        <ul class="svc-list">
+          <li>House wiring &amp; rewiring</li>
+          <li>DB boards &amp; fault finding</li>
+          <li>Appliance repairs</li>
+          <li>COC certification</li>
+        </ul>
+        <div class="svc-cta">Get a Quote <span>&#8594;</span></div>
       </div>
 
-      <div class="vc rv d2">
-        <div class="vi">💬</div>
-        <h3>Reservations</h3>
-        <p>
-          Book via WhatsApp for the fastest response.<br><br>
-          Walk-ins are welcome subject to availability.<br>
-          We recommend reserving ahead for weekends.
-        </p>
+      <div class="svc-card reveal d2" onclick="wa('Hello! I would like a quote for Plumbing.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap">
+            <span class="svc-icon">&#128695;</span>
+          </div>
+        </div>
+        <h3 class="svc-title">Plumbing</h3>
+        <p class="svc-desc">All plumbing installations and repairs — from bathrooms to boreholes and water storage solutions.</p>
+        <ul class="svc-list">
+          <li>Bathrooms &amp; en-suites</li>
+          <li>Drain installations</li>
+          <li>Boreholes</li>
+          <li>JoJo tanks</li>
+        </ul>
+        <div class="svc-cta">Get a Quote <span>&#8594;</span></div>
+      </div>
+
+      <div class="svc-card reveal" onclick="wa('Hello! I would like a quote for Building and Construction.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap">
+            <span class="svc-icon">&#127959;&#65039;</span>
+          </div>
+        </div>
+        <h3 class="svc-title">Building &amp; Construction</h3>
+        <p class="svc-desc">New builds, extensions, renovations and all general construction — delivered on time and within budget.</p>
+        <ul class="svc-list">
+          <li>New builds &amp; extensions</li>
+          <li>Renovations &amp; refurbs</li>
+          <li>Tiling &amp; painting</li>
+          <li>Carports &amp; patios</li>
+        </ul>
+        <div class="svc-cta">Get a Quote <span>&#8594;</span></div>
+      </div>
+
+      <div class="svc-card reveal d1" onclick="wa('Hello! I would like a quote for Security, CCTV and Alarms.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap">
+            <span class="svc-icon">&#128247;</span>
+          </div>
+        </div>
+        <h3 class="svc-title">Security &amp; CCTV</h3>
+        <p class="svc-desc">Full security solutions for homes and businesses — protect what matters most with professional installation.</p>
+        <ul class="svc-list">
+          <li>CCTV cameras</li>
+          <li>Alarm systems</li>
+          <li>Electric fencing</li>
+          <li>Gate motors &amp; access control</li>
+        </ul>
+        <div class="svc-cta">Get a Quote <span>&#8594;</span></div>
+      </div>
+
+      <div class="svc-card reveal d2" onclick="wa('Hello! I would like a quote for Air Conditioning.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap">
+            <span class="svc-icon">&#10052;&#65039;</span>
+          </div>
+        </div>
+        <h3 class="svc-title">Air Conditioning</h3>
+        <p class="svc-desc">Supply, install and service all types of air conditioning — domestic and industrial units.</p>
+        <ul class="svc-list">
+          <li>Split &amp; cassette units</li>
+          <li>Industrial aircon</li>
+          <li>Servicing &amp; maintenance</li>
+          <li>Repairs</li>
+        </ul>
+        <div class="svc-cta">Get a Quote <span>&#8594;</span></div>
+      </div>
+
+      <div class="svc-card reveal" onclick="wa('Hello! I would like a quote for Refrigeration repair or installation.')">
+        <div class="svc-card-top">
+          <div class="svc-icon-wrap">
+            <span class="svc-icon">&#129398;</span>
+          </div>
+        </div>
+        <h3 class="svc-title">Refrigeration</h3>
+        <p class="svc-desc">Expert refrigeration repair and installation — domestic fridges to full industrial cold storage facilities.</p>
+        <ul class="svc-list">
+          <li>Domestic fridge repairs</li>
+          <li>Industrial refrigeration</li>
+          <li>Cold storage rebuilds</li>
+          <li>Preventative maintenance</li>
+        </ul>
+        <div class="svc-cta">Get a Quote <span>&#8594;</span></div>
       </div>
 
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── BOOK ── -->
-  <section class="bks" id="book">
-    <div class="bl">
-      <div class="ey rv">Reservations</div>
-      <h2 class="rv d1">Reserve Your <em>Bushveld Table</em></h2>
-      <p class="rv d2">Fill in the form and we'll send your request straight to WhatsApp. We confirm within the hour.</p>
-      <a href="https://wa.me/27677723822" class="mb dk rv d3" target="_blank" style="display:inline-flex">
-        <span class="bg2"></span>📲 Chat on WhatsApp
-      </a>
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left reveal">
+        <div class="section-label">Why Master of Masters</div>
+        <h2 class="section-title">Your One-Stop<br><span class="green">Certified Team</span></h2>
+        <p class="why-p">Since 2011, Master of Masters has been Mpumalanga's most trusted contractor. We don't just send workers — we send certified, experienced professionals who take pride in every job.</p>
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-point-icon">&#9989;</div>
+            <div>
+              <div class="why-point-title">Fully Certified &amp; Registered</div>
+              <div class="why-point-desc">OFO Code 671101 · SAQA ID 91761. We issue a COC on every electrical job — legally compliant, always.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">&#128221;</div>
+            <div>
+              <div class="why-point-title">Written Quotes — No Surprises</div>
+              <div class="why-point-desc">Every job gets a detailed written quote before work starts. The price you agree to is the price you pay.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">&#127959;&#65039;</div>
+            <div>
+              <div class="why-point-title">All Trades Under One Roof</div>
+              <div class="why-point-desc">Solar, electrical, plumbing, construction, security, aircon, refrigeration — one team, one call, one invoice.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">&#128205;</div>
+            <div>
+              <div class="why-point-title">Locally Based in Mpumalanga</div>
+              <div class="why-point-desc">Based in Thulamahashe, we serve all of Mpumalanga. Fast response times, no long-distance delays.</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="wa('Hello! I would like to know more about Master of Masters and get a quote.')">Talk to Us Today &#8594;</button>
+      </div>
+      <div class="why-right reveal d2">
+        <div class="why-stats-card">
+          <div class="wsc-header">Our Track Record</div>
+          <div class="wsc-stats">
+            <div class="wsc-stat">
+              <div class="wsc-num green">14+</div>
+              <div class="wsc-label">Years in Operation</div>
+            </div>
+            <div class="wsc-stat">
+              <div class="wsc-num">500+</div>
+              <div class="wsc-label">Projects Completed</div>
+            </div>
+            <div class="wsc-stat">
+              <div class="wsc-num green">7</div>
+              <div class="wsc-label">Trade Services</div>
+            </div>
+            <div class="wsc-stat">
+              <div class="wsc-num">5yr</div>
+              <div class="wsc-label">Workmanship Warranty</div>
+            </div>
+          </div>
+          <div class="wsc-divider"></div>
+          <div class="wsc-cert">
+            <div class="wsc-cert-badge">&#9989;</div>
+            <div>
+              <div class="wsc-cert-title">COC Certified Electricians</div>
+              <div class="wsc-cert-sub">OFO Code 671101 · SAQA Qualification ID 91761</div>
+            </div>
+          </div>
+          <div class="wsc-guarantee">
+            <div class="wsc-guarantee-title">&#128737;&#65039; Our Guarantee</div>
+            <div class="wsc-guarantee-text">Every job is backed by our 5-year workmanship warranty. If something goes wrong, we come back and fix it. No questions asked.</div>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="bf2 rv d2">
-      <div class="fr">
-        <div class="fg">
-          <label for="fn2">First Name</label>
-          <input type="text" id="fn2" placeholder="Your name">
-        </div>
-        <div class="fg">
-          <label for="ph">Phone / WhatsApp</label>
-          <input type="tel" id="ph" placeholder="+27 ...">
-        </div>
-      </div>
-      <div class="fr">
-        <div class="fg">
-          <label for="dt">Preferred Date</label>
-          <input type="date" id="dt">
-        </div>
-        <div class="fg">
-          <label for="tm">Preferred Time</label>
-          <select id="tm">
-            <option value="">Select time</option>
-            <option>12:00 pm</option>
-            <option>12:30 pm</option>
-            <option>1:00 pm</option>
-            <option>1:30 pm</option>
-            <option>2:00 pm</option>
-            <option>2:30 pm</option>
-            <option>3:00 pm</option>
-            <option>3:30 pm – Sundown</option>
-            <option>4:00 pm – Last Seating</option>
-          </select>
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-label reveal">Client Reviews</div>
+    <h2 class="section-title reveal">What Our <span class="green">Clients Say</span></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Master of Masters installed our solar system and did our electrical work. Professional from start to finish. Our electricity bill dropped by over 80%. Absolutely recommend them to everyone in Mpumalanga."</p>
+        <div class="review-author">
+          <div class="review-avatar green-bg">TM</div>
+          <div>
+            <div class="review-name">Thabo M.</div>
+            <div class="review-loc">&#128205; Bushbuckridge, Mpumalanga</div>
+            <div class="review-svc">Solar System + Electrical</div>
+          </div>
         </div>
       </div>
-      <div class="fg">
-        <label for="gs2">Number of Guests</label>
-        <select id="gs2">
-          <option value="">Select guests</option>
-          <option>1 guest</option>
-          <option>2 guests</option>
-          <option>3 guests</option>
-          <option>4 guests</option>
-          <option>5–6 guests</option>
-          <option>7–10 guests</option>
-          <option>10+ guests (Private Dining)</option>
-        </select>
+      <div class="review-card reveal d1">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"They installed CCTV, alarm systems and did our plumbing renovation. Every tradesman was certified and clean. The quote matched the invoice exactly. This is what professionalism looks like."</p>
+        <div class="review-author">
+          <div class="review-avatar">SN</div>
+          <div>
+            <div class="review-name">Sandra N.</div>
+            <div class="review-loc">&#128205; Hazyview, Mpumalanga</div>
+            <div class="review-svc">Security + Plumbing</div>
+          </div>
+        </div>
       </div>
-      <div class="fg">
-        <label for="nt">Special Requests (optional)</label>
-        <input type="text" id="nt" placeholder="Dietary requirements, occasions...">
+      <div class="review-card reveal d2">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"We needed aircon and a full kitchen refrigeration system for our restaurant. They handled everything — installation, wiring, COC — and finished on time. Our cold storage is flawless."</p>
+        <div class="review-author">
+          <div class="review-avatar">AR</div>
+          <div>
+            <div class="review-name">Anique R.</div>
+            <div class="review-loc">&#128205; White River, Mpumalanga</div>
+            <div class="review-svc">Aircon + Refrigeration</div>
+          </div>
+        </div>
       </div>
-      <button class="bsub" onclick="doBook()">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        Send Reservation via WhatsApp
-      </button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="flo">Arugula <em>Experience</em></div>
-    <div class="fc2">Stand 1426, Zandspruit Estate<br>Hoedspruit, 1380 · Limpopo</div>
-    <div class="fr2">Open · Closes 5 pm<br>Kitchen Closes 4:30 pm</div>
-  </footer>
+<!-- CONTACT / QUOTE -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Ready to Get<br><span class="green">Started?</span></h2>
+        <p class="contact-p">Send us a message on WhatsApp and we will respond within 2 hours. Free consultation. No obligation. Written quote within 48 hours.</p>
+        <div class="contact-details">
+          <a class="contact-item" href="tel:+27137731116">
+            <div class="contact-item-icon">&#128222;</div>
+            <div>
+              <div class="contact-item-label">Call Us</div>
+              <div class="contact-item-val">+27 13 773 1116</div>
+            </div>
+          </a>
+          <a class="contact-item" href="mailto:admin@masterofmasters.co.za">
+            <div class="contact-item-icon">&#128140;</div>
+            <div>
+              <div class="contact-item-label">Email Us</div>
+              <div class="contact-item-val">admin@masterofmasters.co.za</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#128205;</div>
+            <div>
+              <div class="contact-item-label">Based In</div>
+              <div class="contact-item-val">Thulamahashe, Mpumalanga</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#128336;</div>
+            <div>
+              <div class="contact-item-label">Working Hours</div>
+              <div class="contact-item-val">Mon–Fri 7:00–17:00 · Sat 8:00–13:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right reveal d2">
+        <div class="quote-form">
+          <div class="qf-title">Request a Free Quote</div>
+          <div class="qf-sub">Tell us about your project and we will get back to you within 2 hours.</div>
+          <div class="qf-field">
+            <label>Your Name *</label>
+            <input type="text" id="qf-name" placeholder="Full name"/>
+          </div>
+          <div class="qf-field">
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="qf-phone" placeholder="+27 82 000 0000"/>
+          </div>
+          <div class="qf-field">
+            <label>Service Required</label>
+            <select id="qf-svc">
+              <option value="">Select a service…</option>
+              <option>Solar Systems</option>
+              <option>Electrical</option>
+              <option>Plumbing</option>
+              <option>Building &amp; Construction</option>
+              <option>Security &amp; CCTV</option>
+              <option>Air Conditioning</option>
+              <option>Refrigeration</option>
+              <option>Multiple Services</option>
+            </select>
+          </div>
+          <div class="qf-field">
+            <label>Tell us about your project</label>
+            <textarea id="qf-detail" rows="4" placeholder="Describe your project, location, and any specific requirements…"></textarea>
+          </div>
+          <button class="btn-wa-full" onclick="sendQuote()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+            Send via WhatsApp
+          </button>
+          <div class="qf-note">Free quote · No obligation · Response within 2 hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- JavaScript — loaded at end of body so DOM is ready -->
-  <script src="main.js"></script>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">M²</div>
+        <div>
+          <div class="footer-name">Master of Masters</div>
+          <div class="footer-tagline">General Construction · Est. 2011</div>
+        </div>
+      </div>
+      <div class="footer-services">
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a onclick="wa('Hello! I would like a quote for Solar Systems.')">Solar Systems</a>
+          <a onclick="wa('Hello! I would like a quote for Electrical work.')">Electrical</a>
+          <a onclick="wa('Hello! I would like a quote for Plumbing.')">Plumbing</a>
+          <a onclick="wa('Hello! I would like a quote for Building and Construction.')">Building &amp; Construction</a>
+          <a onclick="wa('Hello! I would like a quote for Security and CCTV.')">Security &amp; CCTV</a>
+          <a onclick="wa('Hello! I would like a quote for Air Conditioning.')">Air Conditioning</a>
+          <a onclick="wa('Hello! I would like a quote for Refrigeration.')">Refrigeration</a>
+        </div>
+      </div>
+      <div class="footer-contact-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+27137731116">+27 13 773 1116</a>
+          <a href="mailto:admin@masterofmasters.co.za">admin@masterofmasters.co.za</a>
+          <a href="https://masterofmasters.co.za" target="_blank">masterofmasters.co.za</a>
+          <span>Thulamahashe, Mpumalanga</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">&#169; 2025 Master of Masters General Construction (Pty) Ltd · OFO 671101 · SAQA 91761 · All rights reserved</div>
+      <div class="footer-credit">Built by <a href="https://synapsesystems.co.za" target="_blank">Synapse Systems</a></div>
+    </div>
+  </div>
+</footer>
 
+<!-- WhatsApp FAB -->
+<button class="wa-fab" onclick="wa('Hello! I would like to get a free quote from Master of Masters.')" aria-label="WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+</button>
+
+<script src="script.js"></script>
 </body>
 </html>
