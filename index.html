@@ -1,534 +1,653 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arugula Experience · Hoedspruit</title>
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Master of Masters — Solar Intelligence Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&family=Inconsolata:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
-  <!-- Custom cursor -->
-  <div class="cd" id="cd"></div>
-  <div class="cr" id="cr"></div>
+<!-- Custom cursors -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
 
-  <!-- Background particle canvas -->
-  <canvas id="bc"></canvas>
+<!-- WhatsApp FAB -->
+<button class="wa-fab" onclick="wa('Hello, I found you on your website and would like to enquire about your solar or construction services.')" aria-label="WhatsApp">
+  <div class="wa-ring"></div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+</button>
 
-  <!-- ── NAV ── -->
-  <nav id="nav">
-    <div class="nl">
-      <span class="dot"></span>Arugula <em>Experience</em>
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <a href="#" class="topbar-brand">
+    <div class="brand-box">M²</div>
+    <div class="brand-stack">
+      <div class="brand-name">Master of Masters</div>
+      <div class="brand-sub">Solar · Construction · Engineering</div>
     </div>
-    <ul class="nv">
-      <li><a href="#about">Story</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#atmosphere">Atmosphere</a></li>
-      <li><a href="#visit">Visit</a></li>
-      <li><a href="#book" class="nc">Reserve</a></li>
-    </ul>
-  </nav>
+  </a>
+  <div class="topbar-ticker">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item">Eskom tariff <strong>+18.65%</strong> · Apr 2025</span>
+      <span class="ticker-item">Stage 6 probability <strong>HIGH</strong></span>
+      <span class="ticker-item">Solar payback avg <strong>4.2 years</strong></span>
+      <span class="ticker-item">Panels installed <strong>2,400+</strong></span>
+      <span class="ticker-item">kWp deployed <strong>1,320 kWp</strong></span>
+      <span class="ticker-item">Uptime guarantee <strong>25 years</strong></span>
+      <span class="ticker-item">Free assessment · <strong>No obligation</strong></span>
+      <span class="ticker-item">Eskom tariff <strong>+18.65%</strong> · Apr 2025</span>
+      <span class="ticker-item">Stage 6 probability <strong>HIGH</strong></span>
+      <span class="ticker-item">Solar payback avg <strong>4.2 years</strong></span>
+      <span class="ticker-item">Panels installed <strong>2,400+</strong></span>
+      <span class="ticker-item">kWp deployed <strong>1,320 kWp</strong></span>
+      <span class="ticker-item">Uptime guarantee <strong>25 years</strong></span>
+      <span class="ticker-item">Free assessment · <strong>No obligation</strong></span>
+    </div>
+  </div>
+  <div class="topbar-cta">
+    <a href="#calculator">→ Get Free Quote</a>
+  </div>
+</header>
 
-  <!-- ── HERO ── -->
-  <section class="hero" id="hero">
-    <div class="hp" id="hp"></div>
-
-    <!-- Parallax bushveld SVG layers -->
-    <svg class="bf" id="bf" viewBox="0 0 1440 280" fill="none" preserveAspectRatio="none">
-      <path d="M0 280V160Q60 130 100 90Q120 70 130 60L133 0 136 60Q150 45 170 40Q190 35 200 45L205 10 208 45Q230 25 260 30L260 160Q310 140 360 130Q390 115 420 90L425 20 428 90Q455 70 480 75L480 160Q530 140 570 130L570 200Q620 180 660 165Q690 148 720 120L725 40 728 120Q760 100 790 105L790 180Q840 160 880 145Q910 128 940 100L945 20 948 100Q980 80 1010 85L1010 165Q1060 145 1100 130L1100 185Q1150 165 1190 150Q1220 135 1250 108L1255 28 1258 108Q1290 88 1320 93L1320 165Q1370 145 1410 135L1410 195 1440 185 1440 280Z" fill="rgba(107,140,94,.4)"/>
-    </svg>
-    <svg class="bm" id="bm" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none">
-      <path d="M0 220V130Q40 110 70 80Q85 65 92 55L95 5 98 55Q115 38 140 35Q162 32 172 44L177 8 180 44Q205 22 238 28L238 130Q280 110 320 98Q352 82 378 56L383 12 386 56Q410 36 440 42L440 138Q490 118 530 105L530 178Q575 155 612 138Q640 120 668 94L673 22 676 94Q705 74 732 80L732 155Q778 133 818 118L818 178Q865 155 904 138Q930 118 958 90L963 18 966 90Q998 70 1028 76L1028 155Q1074 133 1114 118L1114 175Q1155 153 1192 136Q1218 118 1244 90L1249 18 1252 90Q1280 70 1310 76L1310 155Q1356 133 1400 120L1400 178 1440 165 1440 220Z" fill="rgba(43,29,14,.7)"/>
-    </svg>
-    <svg class="bn" id="bn" viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none">
-      <path d="M0 160V80Q50 55 90 30Q110 18 118 10L121 0 124 10Q145 0 175 5Q200 8 210 22L215 0 218 22Q248 5 280 10L280 80Q340 55 390 40L390 100Q440 75 490 60L490 130Q560 105 610 88L610 160H0Z" fill="rgba(23,15,7,.95)"/>
-      <path d="M600 160V100Q650 75 700 55Q730 40 755 25L758 0 761 25Q790 8 820 12Q848 15 860 30L865 5 868 30Q900 10 935 18L935 100Q990 75 1040 58L1040 130Q1100 105 1150 88L1150 145Q1210 120 1260 100L1260 160H600Z" fill="rgba(23,15,7,.95)"/>
-    </svg>
-
-    <div class="hc">
-      <div class="hk">Hoedspruit · Limpopo · South Africa</div>
-      <h1 class="ht">
-        Where Bushveld<br>
-        <span class="it">Meets</span> <span class="st">Craft</span>
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <div class="hero-eyebrow reveal">
+        <div class="hero-rule"></div>
+        <div class="tag"><span class="dot-volt"></span>South Africa's Solar Intelligence Engine</div>
+      </div>
+      <h1 class="hero-h1 reveal d1">
+        <span class="line-solid">Your Trusted</span>
+        <span class="line-outline">Experts</span>
+        <span class="line-solid">In Mpumalanga.</span>
       </h1>
-      <div class="hb">
-        <p class="hd">Nestled within Zandspruit Estate, Arugula Experience invites you to dine beneath the open African sky — where the wild becomes your backdrop and every plate tells a story of the land.</p>
-        <a href="#book" class="mb"><span class="bg2"></span>Reserve a Table</a>
+      <p class="hero-sub reveal d2">
+        South Africa's most sophisticated solar calculator — instant system design, real savings projections, and a free on-site assessment. No pressure. No guessing.
+      </p>
+      <div class="hero-actions reveal d3">
+        <a href="#calculator" class="btn-volt">☀ Calculate My Savings</a>
+        <a href="#build" class="btn-ghost">🏗 Construction Services</a>
       </div>
-    </div>
-
-    <div class="hbdg">
-      <div class="bs">★★★★★</div>
-      <div class="bsc">4<sup>.5</sup></div>
-      <div class="bsb">129 Google Reviews</div>
-    </div>
-
-    <div class="sc2">
-      <div class="sb"></div>
-      <span>Discover</span>
-    </div>
-  </section>
-
-  <!-- ── MARQUEE ── -->
-  <div class="mq" aria-hidden="true">
-    <div class="mt" id="mt">
-      <span>Outdoor Seating</span><span class="sep">✦</span>
-      <span>Great Cocktails</span><span class="sep">✦</span>
-      <span>Vegan Options</span><span class="sep">✦</span>
-      <span>Bushveld Views</span><span class="sep">✦</span>
-      <span>Zandspruit Estate</span><span class="sep">✦</span>
-      <span>Hoedspruit 1380</span><span class="sep">✦</span>
-      <span>Outdoor Seating</span><span class="sep">✦</span>
-      <span>Great Cocktails</span><span class="sep">✦</span>
-      <span>Vegan Options</span><span class="sep">✦</span>
-      <span>Bushveld Views</span><span class="sep">✦</span>
-      <span>Zandspruit Estate</span><span class="sep">✦</span>
-      <span>Hoedspruit 1380</span><span class="sep">✦</span>
     </div>
   </div>
-
-  <!-- ── ABOUT ── -->
-  <section class="ab" id="about">
-    <div class="at">
-      <div class="ey rv">Our Story</div>
-      <h2 class="rv d1">A Taste of the <em>Wild</em></h2>
-      <p class="rv d2">Arugula Experience is more than a restaurant — it's a sensory immersion into the heart of the Limpopo bushveld. Our chefs draw inspiration from the surrounding landscape, crafting dishes that honour local flavours with refined, contemporary craft.</p>
-      <p class="rv d2">Whether you're watching a golden sunset over the savanna or sharing cocktails as the bush comes alive at dusk, every visit becomes a memory worth keeping.</p>
-      <div class="pr rv d3">
-        <div class="pl">🌿 Outdoor Seating</div>
-        <div class="pl">🍹 Craft Cocktails</div>
-        <div class="pl">🥗 Vegan Options</div>
-        <div class="pl">🌅 Sunset Views</div>
-      </div>
+  <div class="hero-bottom">
+    <div class="hero-stat-cell reveal">
+      <div class="hsc-val">2,400+</div>
+      <div class="hsc-label">Installations completed</div>
     </div>
-
-    <!-- CSS / SVG illustration mosaic -->
-    <div class="mo rv d2">
-
-      <!-- Cell 1: Golden Hour (wide) -->
-      <div class="mc">
-        <div class="mi" style="background:radial-gradient(ellipse at 50% 60%,rgba(200,152,42,.25) 0%,rgba(23,15,7,.9) 80%)">
-          <svg width="100%" height="100%" viewBox="0 0 500 250" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-            <defs>
-              <radialGradient id="s1" cx="50%" cy="55%" r="30%">
-                <stop offset="0%"   stop-color="rgba(200,152,42,.7)"/>
-                <stop offset="100%" stop-color="transparent"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="250" cy="140" rx="80" ry="80" fill="url(#s1)"/>
-            <circle  cx="250" cy="140" r="28" fill="rgba(200,152,42,.5)"/>
-            <circle  cx="250" cy="140" r="14" fill="rgba(228,184,74,.7)"/>
-            <rect x="0" y="185" width="500" height="65" fill="rgba(23,15,7,.8)"/>
-            <rect x="40"  y="100" width="5" height="85" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="42"  cy="92"  rx="28" ry="20" fill="rgba(10,7,3,.95)"/>
-            <rect x="80"  y="130" width="3" height="55" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="81"  cy="124" rx="20" ry="16" fill="rgba(10,7,3,.95)"/>
-            <rect x="380" y="90"  width="6" height="95" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="383" cy="80"  rx="36" ry="26" fill="rgba(10,7,3,.95)"/>
-            <rect x="430" y="120" width="4" height="65" fill="rgba(30,20,10,.9)"/>
-            <ellipse cx="432" cy="112" rx="24" ry="18" fill="rgba(10,7,3,.95)"/>
-          </svg>
-          <div class="cl">Golden Hour</div>
-        </div>
-      </div>
-
-      <!-- Cell 2: Terrace Dining -->
-      <div class="mc">
-        <div class="mi" style="background:linear-gradient(160deg,rgba(43,29,14,.96) 0%,rgba(107,140,94,.1) 100%)">
-          <svg width="100%" height="100%" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-            <rect x="40"  y="140" width="160" height="8"  rx="2" fill="rgba(200,152,42,.35)"/>
-            <rect x="48"  y="148" width="4"   height="60" fill="rgba(139,102,64,.5)"/>
-            <rect x="188" y="148" width="4"   height="60" fill="rgba(139,102,64,.5)"/>
-            <rect x="25"  y="155" width="28"  height="18" rx="2" fill="rgba(107,140,94,.3)"/>
-            <rect x="188" y="155" width="28"  height="18" rx="2" fill="rgba(107,140,94,.3)"/>
-            <rect x="118" y="128" width="3"   height="14" fill="rgba(242,234,216,.6)"/>
-            <circle cx="119" cy="124" r="4" fill="rgba(228,184,74,.9)"/>
-            <circle cx="80"  cy="40"  r="1.5" fill="rgba(242,234,216,.6)"/>
-            <circle cx="140" cy="25"  r="1"   fill="rgba(242,234,216,.4)"/>
-            <circle cx="200" cy="55"  r="1.5" fill="rgba(242,234,216,.5)"/>
-          </svg>
-          <div class="cl">Terrace Dining</div>
-        </div>
-      </div>
-
-      <!-- Cell 3: Cocktail -->
-      <div class="mc">
-        <div class="mi" style="background:radial-gradient(ellipse at 40% 50%,rgba(168,196,204,.15) 0%,rgba(23,15,7,.97) 70%)">
-          <svg width="100%" height="100%" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
-            <polygon points="80,60 160,60 130,160 110,160" fill="rgba(168,196,204,.2)" stroke="rgba(168,196,204,.35)" stroke-width="1.5"/>
-            <polygon points="95,110 145,110 130,160 110,160" fill="rgba(200,152,42,.35)"/>
-            <rect x="115" y="160" width="10" height="55" fill="rgba(168,196,204,.25)"/>
-            <rect x="98"  y="213" width="44" height="5"  rx="2" fill="rgba(168,196,204,.25)"/>
-            <rect x="152" y="48"  width="4"  height="120" rx="2" fill="rgba(107,140,94,.6)" transform="rotate(-12 152 48)"/>
-            <rect x="84"  y="88"  width="8"  height="8"  rx="1" fill="rgba(242,234,216,.12)" transform="rotate(20 84 88)"/>
-          </svg>
-          <div class="cl">Bushveld Sunset Cocktail</div>
-        </div>
-      </div>
-
+    <div class="hero-stat-cell reveal d1">
+      <div class="hsc-val">R 18M+</div>
+      <div class="hsc-label">Client savings delivered</div>
     </div>
-  </section>
-
-  <!-- ── STATS ── -->
-  <div class="sb2">
-    <div class="si rv">
-      <span class="sn" data-target="4.5" data-dec="1">0</span>
-      <span class="sl">Google Rating</span>
+    <div class="hero-stat-cell reveal d2">
+      <div class="hsc-val">4.2yr</div>
+      <div class="hsc-label">Average payback period</div>
     </div>
-    <div class="si rv d1">
-      <span class="sn" data-target="129" data-suf="+">0</span>
-      <span class="sl">Happy Reviews</span>
-    </div>
-    <div class="si rv d2">
-      <span class="sn" data-target="3" data-suf=" yrs">0</span>
-      <span class="sl">Open Since 2022</span>
-    </div>
-    <div class="si rv d3">
-      <span class="sn" data-target="100" data-suf="%">0</span>
-      <span class="sl">Al Fresco Dining</span>
+    <div class="hero-cta-cell reveal d3">
+      <button class="btn-volt" onclick="wa('Hello, I would like to arrange a free solar assessment for my property.')">WhatsApp Us Now →</button>
     </div>
   </div>
+</section>
 
-  <!-- ── MENU ── -->
-  <section class="ms" id="menu">
-    <div class="mh rv">
+<!-- ══ CALCULATOR ENGINE ══ -->
+<section class="engine-section" id="calculator">
+  <div class="engine-split">
+
+    <!-- LEFT: Questions -->
+    <div class="q-panel">
+      <div class="q-panel-head">
+        <div class="q-panel-title">Solar Intelligence Engine</div>
+        <div class="q-step-track">
+          <div class="q-step-pip active" id="pip-1"></div>
+          <div class="q-step-pip" id="pip-2"></div>
+          <div class="q-step-pip" id="pip-3"></div>
+          <div class="q-step-pip" id="pip-4"></div>
+          <div class="q-step-pip" id="pip-5"></div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <!-- Step 1: Location -->
+        <div class="q-step active" id="qs1">
+          <div class="q-num">Step 01 / 05</div>
+          <div class="q-title">Where is your property?</div>
+          <div class="q-hint">Solar irradiance varies by region — this affects your system's output and efficiency.</div>
+          <div class="q-tiles q-tiles-2">
+            <div class="q-tile" data-group="loc" data-val="gauteng" onclick="pick(this)">
+              <span class="q-tile-ico">🌆</span>
+              <div><div class="q-tile-label">Gauteng</div><div class="q-tile-desc">JHB / PTA / Ekurhuleni</div></div>
+            </div>
+            <div class="q-tile" data-group="loc" data-val="western_cape" onclick="pick(this)">
+              <span class="q-tile-ico">🌊</span>
+              <div><div class="q-tile-label">Western Cape</div><div class="q-tile-desc">Cape Town & surrounds</div></div>
+            </div>
+            <div class="q-tile" data-group="loc" data-val="kwazulu_natal" onclick="pick(this)">
+              <span class="q-tile-ico">🌴</span>
+              <div><div class="q-tile-label">KwaZulu-Natal</div><div class="q-tile-desc">Durban / Pietermaritzburg</div></div>
+            </div>
+            <div class="q-tile" data-group="loc" data-val="eastern_cape" onclick="pick(this)">
+              <span class="q-tile-ico">⛰</span>
+              <div><div class="q-tile-label">Eastern Cape</div><div class="q-tile-desc">PE / East London / Grahamstown</div></div>
+            </div>
+            <div class="q-tile" data-group="loc" data-val="limpopo" onclick="pick(this)">
+              <span class="q-tile-ico">🌾</span>
+              <div><div class="q-tile-label">Limpopo</div><div class="q-tile-desc">Polokwane & northern regions</div></div>
+            </div>
+            <div class="q-tile" data-group="loc" data-val="other" onclick="pick(this)">
+              <span class="q-tile-ico">📍</span>
+              <div><div class="q-tile-label">Other Province</div><div class="q-tile-desc">Free State, Mpumalanga, NC…</div></div>
+            </div>
+          </div>
+          <div class="q-nav">
+            <span></span>
+            <button class="q-next-btn" id="qn1" disabled onclick="goQ(2)">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Property type -->
+        <div class="q-step" id="qs2">
+          <div class="q-num">Step 02 / 05</div>
+          <div class="q-title">What type of property?</div>
+          <div class="q-hint">Roof angle, size, and shading differ by property type — this affects the optimal system size.</div>
+          <div class="q-tiles q-tiles-2">
+            <div class="q-tile" data-group="prop" data-val="house" onclick="pick(this)">
+              <span class="q-tile-ico">🏠</span>
+              <div><div class="q-tile-label">House</div><div class="q-tile-desc">Freestanding residential</div></div>
+            </div>
+            <div class="q-tile" data-group="prop" data-val="townhouse" onclick="pick(this)">
+              <span class="q-tile-ico">🏘</span>
+              <div><div class="q-tile-label">Townhouse / Cluster</div><div class="q-tile-desc">Sectional title / estate</div></div>
+            </div>
+            <div class="q-tile" data-group="prop" data-val="business" onclick="pick(this)">
+              <span class="q-tile-ico">🏢</span>
+              <div><div class="q-tile-label">Business</div><div class="q-tile-desc">Office / retail / warehouse</div></div>
+            </div>
+            <div class="q-tile" data-group="prop" data-val="farm" onclick="pick(this)">
+              <span class="q-tile-ico">🌿</span>
+              <div><div class="q-tile-label">Farm / Agricultural</div><div class="q-tile-desc">Large roof / open land</div></div>
+            </div>
+            <div class="q-tile" data-group="prop" data-val="industrial" onclick="pick(this)">
+              <span class="q-tile-ico">🏭</span>
+              <div><div class="q-tile-label">Industrial</div><div class="q-tile-desc">Factory / manufacturing</div></div>
+            </div>
+            <div class="q-tile" data-group="prop" data-val="school" onclick="pick(this)">
+              <span class="q-tile-ico">🏫</span>
+              <div><div class="q-tile-label">School / Institution</div><div class="q-tile-desc">Education / NPO</div></div>
+            </div>
+          </div>
+          <div class="q-nav">
+            <button class="q-back-btn" onclick="goQ(1)">← Back</button>
+            <button class="q-next-btn" id="qn2" disabled onclick="goQ(3)">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Monthly bill -->
+        <div class="q-step" id="qs3">
+          <div class="q-num">Step 03 / 05</div>
+          <div class="q-title">Your monthly electricity bill?</div>
+          <div class="q-hint">Your Eskom bill is the single biggest factor in determining your system size and payback period.</div>
+          <div class="q-slider-wrap">
+            <div class="q-slider-top">
+              <div class="q-slider-lab">Monthly Bill</div>
+              <div class="q-slider-val" id="bill-disp">R 2 500</div>
+            </div>
+            <input type="range" id="bill-range" min="500" max="20000" step="100" value="2500"
+              oninput="billChange(this)"/>
+            <div class="q-ticks">
+              <span>R 500</span><span>R 5k</span><span>R 10k</span><span>R 20k</span>
+            </div>
+          </div>
+          <div class="q-nav">
+            <button class="q-back-btn" onclick="goQ(2)">← Back</button>
+            <button class="q-next-btn" onclick="goQ(4)">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Loadshedding severity -->
+        <div class="q-step" id="qs4">
+          <div class="q-num">Step 04 / 05</div>
+          <div class="q-title">How severe is your loadshedding impact?</div>
+          <div class="q-hint">Battery sizing is driven by how much backup power you need during outages.</div>
+          <div class="q-tiles">
+            <div class="q-tile" data-group="ls" data-val="none" onclick="pick(this)">
+              <span class="q-tile-ico">🟢</span>
+              <div><div class="q-tile-label">No impact needed</div><div class="q-tile-desc">Grid-tied only — maximise savings, no battery</div></div>
+            </div>
+            <div class="q-tile" data-group="ls" data-val="minor" onclick="pick(this)">
+              <span class="q-tile-ico">🟡</span>
+              <div><div class="q-tile-label">Minor backup</div><div class="q-tile-desc">Lights & Wi-Fi during load shedding — small battery</div></div>
+            </div>
+            <div class="q-tile" data-group="ls" data-val="moderate" onclick="pick(this)">
+              <span class="q-tile-ico">🟠</span>
+              <div><div class="q-tile-label">Moderate backup</div><div class="q-tile-desc">Full home / office on battery for 4–6 hrs</div></div>
+            </div>
+            <div class="q-tile" data-group="ls" data-val="critical" onclick="pick(this)">
+              <span class="q-tile-ico">🔴</span>
+              <div><div class="q-tile-label">Critical / Off-grid</div><div class="q-tile-desc">Maximum autonomy — rarely touch the grid</div></div>
+            </div>
+          </div>
+          <div class="q-nav">
+            <button class="q-back-btn" onclick="goQ(3)">← Back</button>
+            <button class="q-next-btn" id="qn4" disabled onclick="goQ(5)">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Contact capture -->
+        <div class="q-step" id="qs5">
+          <div class="q-num">Step 05 / 05</div>
+          <div class="q-title">Get your free assessment</div>
+          <div class="q-hint">Your dashboard is ready. Enter your details to receive a formal written quote and book your free on-site visit.</div>
+          <div class="q-capture">
+            <div class="q-fields-row">
+              <div class="q-field">
+                <label>Full name *</label>
+                <input type="text" id="cap-name" placeholder="Your name" oninput="capCheck()"/>
+              </div>
+              <div class="q-field">
+                <label>WhatsApp number *</label>
+                <input type="tel" id="cap-phone" placeholder="+27 82 000 0000" oninput="capCheck()"/>
+              </div>
+            </div>
+            <div class="q-field">
+              <label>Email address</label>
+              <input type="email" id="cap-email" placeholder="Optional"/>
+            </div>
+            <div class="q-field">
+              <label>Your area / suburb</label>
+              <input type="text" id="cap-area" placeholder="e.g. Sandton, Stellenbosch…"/>
+            </div>
+          </div>
+          <div class="q-nav">
+            <button class="q-back-btn" onclick="goQ(4)">← Back</button>
+            <button class="q-submit-btn" id="q-submit" disabled onclick="calculate()">☀ Book Free Assessment →</button>
+          </div>
+        </div>
+
+      </div><!-- /q-body -->
+    </div><!-- /q-panel -->
+
+    <!-- RIGHT: Live Dashboard -->
+    <div class="dash-panel">
+      <div class="dash-head">
+        <div class="dash-head-title">Live Savings Dashboard</div>
+        <div class="dash-status">
+          <div class="status-dot" id="status-dot"></div>
+          <span id="dash-status-txt">Awaiting input</span>
+        </div>
+      </div>
+
+      <!-- Idle state -->
+      <div class="dash-idle" id="dash-idle">
+        <div class="dash-idle-ico">☀️</div>
+        <div class="dash-idle-h">Your dashboard is waiting</div>
+        <div class="dash-idle-p">Answer the questions on the left and watch your savings appear in real-time.</div>
+      </div>
+
+      <!-- Live state -->
+      <div class="dash-live" id="dash-live">
+        <!-- Big saving number -->
+        <div class="dash-hero">
+          <div class="dh-label">Monthly saving projected</div>
+          <div class="dh-amount" id="dh-saving">R 0</div>
+          <div class="dh-sub" id="dh-sub">Complete the wizard to see your projection</div>
+        </div>
+        <!-- KPI row -->
+        <div class="dash-kpis">
+          <div class="dash-kpi">
+            <div class="dk-val volt" id="dk-annual">—</div>
+            <div class="dk-lab">Annual saving</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dk-val" id="dk-size">—</div>
+            <div class="dk-lab">System size</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dk-val" id="dk-payback">—</div>
+            <div class="dk-lab">Payback</div>
+          </div>
+        </div>
+        <!-- Tabs -->
+        <div class="dash-tabs">
+          <button class="dash-tab active" onclick="switchTab('spec',this)">System</button>
+          <button class="dash-tab" onclick="switchTab('proj',this)">Projection</button>
+          <button class="dash-tab" onclick="switchTab('finance',this)">Financials</button>
+        </div>
+        <!-- Tab: System spec -->
+        <div class="dash-tab-panel active" id="tab-spec">
+          <div class="dash-spec-head">System Configuration</div>
+          <div class="dash-spec-list" id="dash-spec"></div>
+        </div>
+        <!-- Tab: Projection -->
+        <div class="dash-tab-panel" id="tab-proj">
+          <div class="dash-spec-head">Cumulative Savings Projection</div>
+          <div class="dash-proj" id="dash-proj"></div>
+        </div>
+        <!-- Tab: Finance -->
+        <div class="dash-tab-panel" id="tab-finance">
+          <div class="dash-spec-head">Financial Breakdown</div>
+          <div class="dash-spec-list finance-inner" id="dash-finance"></div>
+        </div>
+
+        <!-- CTA -->
+        <div class="dash-cta">
+          <h4>Ready to go solar?</h4>
+          <p>Complete step 5 to receive your formal quote and book a free on-site assessment.</p>
+          <button class="btn-wa" onclick="wa('Hello, I\'d like to get a solar quote and book a free assessment.')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.278 7.041L.785 23.25l4.341-1.397A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.214-3.727 1.2 1.032-3.617-.234-.373A9.818 9.818 0 112 12c0-5.414 4.405-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.413-4.404 9.818-9.818 9.818z"/></svg>
+            Chat on WhatsApp
+          </button>
+          <div class="dash-disclaimer">* Estimates based on Eskom tariff R2.80/kWh · 5.8 peak sun hours · 80% system efficiency. Final figures confirmed on-site.</div>
+        </div>
+      </div><!-- /dash-live -->
+    </div><!-- /dash-panel -->
+  </div><!-- /engine-split -->
+</section>
+
+<!-- ══ PROBLEM SECTION ══ -->
+<section class="problem reveal">
+  <div class="wrap">
+    <div class="problem-masthead">
+      <h2>The Eskom<br>Reality Check</h2>
+      <div class="problem-edition">
+        <div>Fiscal Year 2025</div>
+        <div>South Africa Energy Report</div>
+      </div>
+    </div>
+    <div class="problem-grid">
+      <div class="prob-col">
+        <div class="prob-number">R 4.80</div>
+        <div class="prob-h">Projected 2027 Tariff</div>
+        <div class="prob-p">Eskom's multi-year price determination is on track to push residential tariffs past R4.80/kWh by 2027 — nearly double 2021 rates.</div>
+        <div class="prob-tag">+71% since 2021</div>
+      </div>
+      <div class="prob-col">
+        <div class="prob-number">6,952</div>
+        <div class="prob-h">Hours of Load Shedding (2023)</div>
+        <div class="prob-p">South Africa lost nearly 290 days of electricity in 2023. Businesses hemorrhaged revenue. Families sat in the dark. The grid is not recovering fast enough.</div>
+        <div class="prob-tag">Stage 6 recorded 45× in 2023</div>
+      </div>
+      <div class="prob-col">
+        <div class="prob-number">25yr</div>
+        <div class="prob-h">Solar Panel Warranty</div>
+        <div class="prob-p">Quality monocrystalline panels carry 25-year performance guarantees. Lock in today's installation cost and enjoy 25 years of price-certainty against Eskom increases.</div>
+        <div class="prob-tag">Solar = Certainty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONSTRUCTION SECTION ══ -->
+<section class="build-section" id="build">
+  <div class="wrap">
+    <div class="build-header">
+      <div class="build-tag-row">
+        <div class="tag"><span class="dot-volt"></span>Construction Division</div>
+      </div>
+      <h2 class="build-h reveal">Solar, Construction<br>&amp; All Services.</h2>
+      <p class="build-sub reveal d1">From solar panel installation and battery systems to full-scale construction — Master of Masters delivers quality across all trades under one roof, with one invoice.</p>
+    </div>
+
+    <div class="compare-table reveal">
+      <div class="compare-head">
+        <div class="ch-cell">Criterion</div>
+        <div class="ch-cell">Typical Contractor</div>
+        <div class="ch-cell volt-col">Master of Masters</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-cell criterion">Written itemised quote</div>
+        <div class="cr-cell bad"><span class="cr-ico">✗</span>Verbal estimate</div>
+        <div class="cr-cell good"><span class="cr-ico">✓</span>Always</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-cell criterion">NHBRC registered</div>
+        <div class="cr-cell bad"><span class="cr-ico">✗</span>Often not</div>
+        <div class="cr-cell good"><span class="cr-ico">✓</span>Fully registered</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-cell criterion">Timeline adherence</div>
+        <div class="cr-cell bad"><span class="cr-ico">✗</span>Delays common</div>
+        <div class="cr-cell good"><span class="cr-ico">✓</span>Contractual deadline</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-cell criterion">Post-completion warranty</div>
+        <div class="cr-cell bad"><span class="cr-ico">✗</span>12 months max</div>
+        <div class="cr-cell good"><span class="cr-ico">✓</span>5-year workmanship</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-cell criterion">Solar integration</div>
+        <div class="cr-cell bad"><span class="cr-ico">✗</span>Outsourced / none</div>
+        <div class="cr-cell good"><span class="cr-ico">✓</span>In-house, seamless</div>
+      </div>
+    </div>
+
+    <div class="build-form-wrap reveal">
       <div>
-        <div class="ey">Our Kitchen</div>
-        <h2>From the <em>Heart</em></h2>
+        <div class="bf-title">Our Construction Services</div>
+        <div class="bf-sub">We handle every phase — design, approvals, construction, and solar integration — under one roof.</div>
+        <div class="bf-services">
+          <div class="bf-svc"><span class="bf-svc-ico">☀️</span>Solar Systems</div>
+          <div class="bf-svc"><span class="bf-svc-ico">⚡</span>Electrical</div>
+          <div class="bf-svc"><span class="bf-svc-ico">🚿</span>Plumbing</div>
+          <div class="bf-svc"><span class="bf-svc-ico">🏗️</span>Building &amp; Construction</div>
+          <div class="bf-svc"><span class="bf-svc-ico">📷</span>Security, CCTV &amp; Alarms</div>
+          <div class="bf-svc"><span class="bf-svc-ico">❄️</span>Air Conditioning</div>
+          <div class="bf-svc"><span class="bf-svc-ico">🧊</span>Refrigeration</div>
+        </div>
       </div>
-      <a href="#">View Full Menu →</a>
+      <div>
+        <div class="bf-title">Request a Quote</div>
+        <div class="bf-sub">Free site consultation — no obligation. We'll give you an itemised written estimate within 48 hours.</div>
+        <div class="bf-form">
+          <div class="bf-row">
+            <div class="bf-field">
+              <label>Name *</label>
+              <input type="text" id="b-name" placeholder="Your name"/>
+            </div>
+            <div class="bf-field">
+              <label>WhatsApp *</label>
+              <input type="tel" id="b-phone" placeholder="+27 82 000 0000"/>
+            </div>
+          </div>
+          <div class="bf-field">
+            <label>Location / Suburb</label>
+            <input type="text" id="b-loc" placeholder="e.g. Midrand, Johannesburg"/>
+          </div>
+          <div class="bf-row">
+            <div class="bf-field">
+              <label>Service needed</label>
+              <select id="b-svc">
+                <option value="">Select service…</option>
+                <option>Solar Systems</option>
+                <option>Electrical</option>
+                <option>Plumbing</option>
+                <option>Building &amp; Construction</option>
+                <option>Security / CCTV / Alarms</option>
+                <option>Air Conditioning</option>
+                <option>Refrigeration</option>
+                <option>Multiple Services</option>
+              </select>
+            </div>
+            <div class="bf-field">
+              <label>Budget range</label>
+              <select id="b-budget">
+                <option value="">Select range…</option>
+                <option>Under R 50k</option>
+                <option>R 50k – R 150k</option>
+                <option>R 150k – R 500k</option>
+                <option>R 500k – R 1M</option>
+                <option>Over R 1M</option>
+              </select>
+            </div>
+          </div>
+          <div class="bf-row">
+            <div class="bf-field">
+              <label>Preferred start</label>
+              <select id="b-time">
+                <option value="">When?</option>
+                <option>ASAP</option>
+                <option>1 – 3 months</option>
+                <option>3 – 6 months</option>
+                <option>6+ months</option>
+              </select>
+            </div>
+          </div>
+          <div class="bf-field">
+            <label>Brief description</label>
+            <textarea id="b-detail" rows="3" placeholder="Tell us about your project…"></textarea>
+          </div>
+          <button class="btn-volt" onclick="sendBuildWA()" style="margin-top:4px;">🏗 Send Enquiry via WhatsApp →</button>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="mg">
-
-      <div class="fc rv">
-        <div class="fi">
-          <div class="ff"><div class="fic">🥗</div><div class="fca">Garden Fresh</div><div class="fn">Wild Arugula Salad</div><div class="fp">R 145</div></div>
-          <div class="fb"><div class="fca">Garden Fresh</div><div class="fn">Wild Arugula Salad</div><p>Foraged greens, roasted bush tomatoes, toasted seeds and citrus-tahini dressing — fresh from our estate garden.</p><div class="fp">R 145</div></div>
+<!-- ══ TESTIMONIALS ══ -->
+<section class="proof">
+  <div class="wrap">
+    <h2 class="proof-h reveal">Clients Who<br>Made the Switch</h2>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-q">"From quote to commissioning in 11 days. My Eskom bill went from R4,800 to R240. I wish I'd done this three years ago."</div>
+        <div class="proof-author">
+          <div class="proof-av">TM</div>
+          <div>
+            <div class="proof-name">Thabo M.</div>
+            <div class="proof-meta">Midrand, Gauteng</div>
+            <div class="proof-svc">10kWp Hybrid</div>
+          </div>
         </div>
       </div>
-
-      <div class="fc rv d1">
-        <div class="fi">
-          <div class="ff"><div class="fic">🍹</div><div class="fca">Signature Cocktails</div><div class="fn">Bushveld Sunset</div><div class="fp">R 95</div></div>
-          <div class="fb"><div class="fca">Signature Cocktails</div><div class="fn">Bushveld Sunset</div><p>Amarula, fresh mango, passion fruit and rooibos syrup over crushed ice — served as the sky turns gold.</p><div class="fp">R 95</div></div>
+      <div class="proof-card reveal d1">
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-q">"Zero surprises — the quote matched the invoice exactly. The team was professional, neat, and finished a day early. Exceptional work."</div>
+        <div class="proof-author">
+          <div class="proof-av">SB</div>
+          <div>
+            <div class="proof-name">Sandra B.</div>
+            <div class="proof-meta">Stellenbosch, Western Cape</div>
+            <div class="proof-svc">8kWp Grid-Tied</div>
+          </div>
         </div>
       </div>
-
-      <div class="fc rv d2">
-        <div class="fi">
-          <div class="ff"><div class="fic">🍖</div><div class="fca">From the Grill</div><div class="fn">Game Schnitzel</div><div class="fp">R 210</div></div>
-          <div class="fb"><div class="fca">From the Grill</div><div class="fn">Game Schnitzel</div><p>Crispy pan-fried venison with roasted butternut purée, garden herbs and charred lemon. A bushveld classic.</p><div class="fp">R 210</div></div>
+      <div class="proof-card reveal d2">
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-q">"We run a restaurant — loadshedding was killing us. Master of Masters built a 15kWp off-grid system. We haven't missed service once since."</div>
+        <div class="proof-author">
+          <div class="proof-av">AR</div>
+          <div>
+            <div class="proof-name">Anique R.</div>
+            <div class="proof-meta">Umhlanga, KZN</div>
+            <div class="proof-svc">15kWp Off-Grid</div>
+          </div>
         </div>
       </div>
-
-      <div class="fc rv">
-        <div class="fi">
-          <div class="ff"><div class="fic">🌿</div><div class="fca">Plant-Based</div><div class="fn">Marogo Gnocchi</div><div class="fp">R 165</div></div>
-          <div class="fb"><div class="fca">Plant-Based</div><div class="fn">Marogo Gnocchi</div><p>Hand-rolled wild spinach gnocchi, roasted garlic, brown butter, sage and Parmesan crisps.</p><div class="fp">R 165</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv d1">
-        <div class="fi">
-          <div class="ff"><div class="fic">🐟</div><div class="fca">From the Water</div><div class="fn">Limpopo Trout</div><div class="fp">R 195</div></div>
-          <div class="fb"><div class="fca">From the Water</div><div class="fn">Limpopo Trout</div><p>Pan-seared river trout, caperberry salsa verde, whipped potato and garden herb oil.</p><div class="fp">R 195</div></div>
-        </div>
-      </div>
-
-      <div class="fc rv d2">
-        <div class="fi">
-          <div class="ff"><div class="fic">🍮</div><div class="fca">To Finish</div><div class="fn">Marula Panna Cotta</div><div class="fp">R 85</div></div>
-          <div class="fb"><div class="fca">To Finish</div><div class="fn">Marula Panna Cotta</div><p>Silky vanilla panna cotta with marula fruit coulis, honeycomb crumble and edible wildflowers.</p><div class="fp">R 85</div></div>
-        </div>
-      </div>
-
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── ATMOSPHERE ── -->
-  <section class="as" id="atmosphere">
-    <div class="aw">
-      <canvas class="ac" id="ac"></canvas>
-      <div class="ao"></div>
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="wrap-sm">
+    <div class="section-head reveal">
+      <div class="section-pre">Common Questions</div>
+      <div class="section-h">Everything you<br>need to know</div>
     </div>
-    <div class="acp">
-      <div class="ey rv">The Experience</div>
-      <h2 class="rv d1">Dine Under the <em>Open Sky</em></h2>
-      <p class="rv d2">Our open-air terrace offers sweeping views across Zandspruit Estate — a living canvas of acacia, marula and wild savanna grass that shifts with every hour of light.</p>
-      <p class="rv d2">As afternoon fades to dusk, the bushveld transforms around you. The sounds of the wild become your soundtrack. This is dining as it was meant to be.</p>
-      <ul class="fl rv d3">
-        <li><span class="nm">01</span>Panoramic outdoor terrace seating</li>
-        <li><span class="nm">02</span>Sundown cocktail hour from 3:30 pm</li>
-        <li><span class="nm">03</span>Private bush dining available</li>
-        <li><span class="nm">04</span>Fully vegan-friendly menu options</li>
-        <li><span class="nm">05</span>Kitchen closes at 4:30 pm daily</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ── GALLERY ── -->
-  <section class="gs" id="gallery">
-    <div class="gl rv">
-      <div class="ey">Gallery</div>
-    </div>
-    <div class="gt" id="gt">
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 50% 40%,rgba(200,152,42,.3) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <defs><radialGradient id="g1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(200,152,42,.35)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
-          <ellipse cx="160" cy="165" rx="110" ry="110" fill="url(#g1)"/>
-          <circle cx="160" cy="165" r="38" fill="rgba(200,152,42,.5)"/>
-          <circle cx="160" cy="165" r="20" fill="rgba(228,184,74,.8)"/>
-          <rect x="0" y="300" width="320" height="120" fill="rgba(15,10,4,.95)"/>
-          <rect x="30" y="210" width="5" height="90" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="32" cy="200" rx="32" ry="22" fill="rgba(10,7,3,.95)"/>
-          <rect x="240" y="195" width="6" height="105" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="243" cy="183" rx="40" ry="28" fill="rgba(10,7,3,.95)"/>
-        </svg>
-        <div class="gcl">Golden Hour</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(160deg,rgba(43,29,14,.96) 0%,rgba(107,140,94,.1) 100%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="40" y="240" width="240" height="10" rx="3" fill="rgba(200,152,42,.35)"/>
-          <rect x="50" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="265" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="80" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="205" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="155" y="218" width="3" height="22" rx="1" fill="rgba(242,234,216,.5)"/>
-          <circle cx="156" cy="214" r="5" fill="rgba(228,184,74,.9)"/>
-          <circle cx="80"  cy="60"  r="1.5" fill="rgba(242,234,216,.6)"/>
-          <circle cx="200" cy="80"  r="1.5" fill="rgba(242,234,216,.5)"/>
-        </svg>
-        <div class="gcl">Terrace by Night</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 40% 50%,rgba(168,196,204,.15) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <polygon points="100,80 220,80 185,200 135,200" fill="rgba(168,196,204,.2)" stroke="rgba(168,196,204,.35)" stroke-width="1.5"/>
-          <polygon points="115,130 205,130 187,200 133,200" fill="rgba(200,152,42,.35)"/>
-          <rect x="153" y="200" width="14" height="80" fill="rgba(168,196,204,.25)"/>
-          <rect x="125" y="278" width="70" height="6"  rx="2" fill="rgba(168,196,204,.25)"/>
-          <rect x="205" y="65"  width="4"  height="135" rx="2" fill="rgba(107,140,94,.6)" transform="rotate(-12 205 65)"/>
-        </svg>
-        <div class="gcl">Signature Cocktails</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 55% 45%,rgba(139,102,64,.25) 0%,rgba(23,15,7,.97) 65%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <ellipse cx="160" cy="220" rx="90" ry="84" fill="rgba(242,234,216,.05)" stroke="rgba(242,234,216,.12)" stroke-width="1"/>
-          <ellipse cx="160" cy="220" rx="46" ry="40" fill="rgba(139,102,64,.45)"/>
-          <ellipse cx="148" cy="212" rx="18" ry="15" fill="rgba(107,140,94,.55)"/>
-          <ellipse cx="174" cy="228" rx="12" ry="10" fill="rgba(200,152,42,.5)"/>
-          <rect x="218" y="158" width="2" height="74" rx="1" fill="rgba(242,234,216,.18)"/>
-        </svg>
-        <div class="gcl">Game Schnitzel</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(135deg,rgba(107,140,94,.12) 0%,rgba(23,15,7,.97) 80%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="0" y="250" width="320" height="170" fill="rgba(23,15,7,.9)"/>
-          <rect x="88" y="170" width="7" height="80" fill="rgba(30,20,10,.9)"/>
-          <ellipse cx="91" cy="155" rx="55" ry="22" fill="rgba(15,10,4,.9)"/>
-          <ellipse cx="60" cy="165" rx="30" ry="14" fill="rgba(15,10,4,.85)"/>
-          <ellipse cx="125" cy="162" rx="35" ry="15" fill="rgba(15,10,4,.85)"/>
-          <rect x="220" y="210" width="4" height="40" fill="rgba(30,20,10,.8)"/>
-          <ellipse cx="222" cy="204" rx="24" ry="12" fill="rgba(15,10,4,.85)"/>
-          <circle cx="120" cy="20" r="1.5" fill="rgba(242,234,216,.6)"/>
-          <circle cx="250" cy="30" r="1"   fill="rgba(242,234,216,.5)"/>
-        </svg>
-        <div class="gcl">Bushveld Panorama</div>
-      </div></div>
-
-      <!-- Duplicates for seamless loop -->
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 50% 40%,rgba(200,152,42,.3) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <defs><radialGradient id="g1b" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="rgba(200,152,42,.35)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
-          <ellipse cx="160" cy="165" rx="110" ry="110" fill="url(#g1b)"/>
-          <circle cx="160" cy="165" r="38" fill="rgba(200,152,42,.5)"/>
-          <circle cx="160" cy="165" r="20" fill="rgba(228,184,74,.8)"/>
-          <rect x="0" y="300" width="320" height="120" fill="rgba(15,10,4,.95)"/>
-          <rect x="30" y="210" width="5" height="90" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="32" cy="200" rx="32" ry="22" fill="rgba(10,7,3,.95)"/>
-          <rect x="240" y="195" width="6" height="105" fill="rgba(30,20,10,.95)"/>
-          <ellipse cx="243" cy="183" rx="40" ry="28" fill="rgba(10,7,3,.95)"/>
-        </svg>
-        <div class="gcl">Golden Hour</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(160deg,rgba(43,29,14,.96) 0%,rgba(107,140,94,.1) 100%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="40" y="240" width="240" height="10" rx="3" fill="rgba(200,152,42,.35)"/>
-          <rect x="50" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="265" y="250" width="5" height="90" fill="rgba(139,102,64,.5)"/>
-          <rect x="80" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="205" y="225" width="35" height="22" rx="3" fill="rgba(107,140,94,.3)"/>
-          <rect x="155" y="218" width="3" height="22" rx="1" fill="rgba(242,234,216,.5)"/>
-          <circle cx="156" cy="214" r="5" fill="rgba(228,184,74,.9)"/>
-        </svg>
-        <div class="gcl">Terrace by Night</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 40% 50%,rgba(168,196,204,.15) 0%,rgba(23,15,7,.97) 70%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <polygon points="100,80 220,80 185,200 135,200" fill="rgba(168,196,204,.2)" stroke="rgba(168,196,204,.35)" stroke-width="1.5"/>
-          <polygon points="115,130 205,130 187,200 133,200" fill="rgba(200,152,42,.35)"/>
-          <rect x="153" y="200" width="14" height="80" fill="rgba(168,196,204,.25)"/>
-          <rect x="125" y="278" width="70" height="6"  rx="2" fill="rgba(168,196,204,.25)"/>
-        </svg>
-        <div class="gcl">Signature Cocktails</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:linear-gradient(135deg,rgba(107,140,94,.12) 0%,rgba(23,15,7,.97) 80%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <rect x="0" y="250" width="320" height="170" fill="rgba(23,15,7,.9)"/>
-          <rect x="88" y="170" width="7" height="80" fill="rgba(30,20,10,.9)"/>
-          <ellipse cx="91" cy="155" rx="55" ry="22" fill="rgba(15,10,4,.9)"/>
-          <ellipse cx="60" cy="165" rx="30" ry="14" fill="rgba(15,10,4,.85)"/>
-          <circle cx="120" cy="20" r="1.5" fill="rgba(242,234,216,.6)"/>
-          <circle cx="250" cy="30" r="1"   fill="rgba(242,234,216,.5)"/>
-        </svg>
-        <div class="gcl">Bushveld Panorama</div>
-      </div></div>
-
-      <div class="gc"><div class="gci" style="background:radial-gradient(ellipse at 55% 45%,rgba(139,102,64,.25) 0%,rgba(23,15,7,.97) 65%)">
-        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 320 420" preserveAspectRatio="xMidYMid slice">
-          <ellipse cx="160" cy="220" rx="90" ry="84" fill="rgba(242,234,216,.05)" stroke="rgba(242,234,216,.12)" stroke-width="1"/>
-          <ellipse cx="160" cy="220" rx="46" ry="40" fill="rgba(139,102,64,.45)"/>
-          <ellipse cx="148" cy="212" rx="18" ry="15" fill="rgba(107,140,94,.55)"/>
-          <ellipse cx="174" cy="228" rx="12" ry="10" fill="rgba(200,152,42,.5)"/>
-        </svg>
-        <div class="gcl">Game Schnitzel</div>
-      </div></div>
-
-    </div>
-  </section>
-
-  <!-- ── VISIT ── -->
-  <section class="vs" id="visit">
-    <div class="ey rv">Plan Your Visit</div>
-    <h2 class="rv d1">Come Find <em>Us</em></h2>
-    <div class="vg">
-
-      <div class="vc rv">
-        <div class="vi">📍</div>
-        <h3>Location</h3>
-        <address>
-          Stand 1426<br>
-          Zandspruit Estate<br>
-          Hoedspruit, 1380<br>
-          Limpopo, South Africa
-        </address>
+    <div class="faq-grid reveal d1">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span class="faq-q-text">How accurate is the online calculator?</span><span class="faq-ico">+</span></div>
+        <div class="faq-a">Our engine uses real Eskom tariff data, regional peak sun hours, and standard panel efficiencies. Estimates are typically within 10–15% of the final installed system. An on-site assessment confirms everything before you commit.</div>
       </div>
-
-      <div class="vc rv d1">
-        <div class="vi">🕐</div>
-        <h3>Hours</h3>
-        <p>
-          Restaurant: <span class="hl">Open · Closes 5 pm</span><br>
-          Kitchen: <span class="hl">Open · Closes 4:30 pm</span><br><br>
-          Sundown cocktails from 3:30 pm.<br>
-          Last seating at 4:00 pm daily.
-        </p>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span class="faq-q-text">How long does installation take?</span><span class="faq-ico">+</span></div>
+        <div class="faq-a">Most residential systems are installed in 1–3 days. Larger commercial installs range from 1–2 weeks. We provide a firm timeline in your written quote and adhere to it contractually.</div>
       </div>
-
-      <div class="vc rv d2">
-        <div class="vi">💬</div>
-        <h3>Reservations</h3>
-        <p>
-          Book via WhatsApp for the fastest response.<br><br>
-          Walk-ins are welcome subject to availability.<br>
-          We recommend reserving ahead for weekends.
-        </p>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span class="faq-q-text">Can I sell excess power back to Eskom?</span><span class="faq-ico">+</span></div>
+        <div class="faq-a">Yes — through Eskom's Small-Scale Embedded Generation (SSEG) programme and many municipal equivalents. We handle all the grid-tie applications and metering setup on your behalf.</div>
       </div>
-
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span class="faq-q-text">What financing options are available?</span><span class="faq-ico">+</span></div>
+        <div class="faq-a">We partner with leading financiers to offer 24, 36, and 60-month payment plans. In most cases your monthly solar finance instalment is lower than your current Eskom bill — meaning cash-flow positive from day one.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span class="faq-q-text">What happens if a panel is damaged?</span><span class="faq-ico">+</span></div>
+        <div class="faq-a">All panels carry a 25-year manufacturer performance warranty. Inverters are covered for 5–10 years depending on brand. Our own workmanship guarantee covers 5 years. We also assist with insurance claims.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span class="faq-q-text">Does solar work on cloudy or rainy days?</span><span class="faq-ico">+</span></div>
+        <div class="faq-a">Yes — modern panels generate power even under overcast skies, typically at 10–25% capacity. South Africa's average daily irradiance is excellent and more than compensates for occasional cloudy weather.</div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── BOOK ── -->
-  <section class="bks" id="book">
-    <div class="bl">
-      <div class="ey rv">Reservations</div>
-      <h2 class="rv d1">Reserve Your <em>Bushveld Table</em></h2>
-      <p class="rv d2">Fill in the form and we'll send your request straight to WhatsApp. We confirm within the hour.</p>
-      <a href="https://wa.me/27677723822" class="mb dk rv d3" target="_blank" style="display:inline-flex">
-        <span class="bg2"></span>📲 Chat on WhatsApp
-      </a>
-    </div>
-
-    <div class="bf2 rv d2">
-      <div class="fr">
-        <div class="fg">
-          <label for="fn2">First Name</label>
-          <input type="text" id="fn2" placeholder="Your name">
-        </div>
-        <div class="fg">
-          <label for="ph">Phone / WhatsApp</label>
-          <input type="tel" id="ph" placeholder="+27 ...">
+<!-- ══ GUARANTEE ══ -->
+<section class="guarantee reveal">
+  <div class="wrap-sm">
+    <div class="guarantee-inner">
+      <div class="g-left">
+        <div class="g-left-n">30</div>
+        <div class="g-left-t">Day<br>Money Back</div>
+      </div>
+      <div class="g-right">
+        <div class="g-h">The Master of Masters Guarantee</div>
+        <div class="g-p">We're so confident in our workmanship and your savings that we back every installation with a 30-day satisfaction guarantee, a 5-year workmanship warranty, and 25-year panel performance coverage.</div>
+        <div class="g-list">
+          <div class="g-item">30-day full money-back if you're not satisfied</div>
+          <div class="g-item">5-year workmanship warranty on all installations</div>
+          <div class="g-item">25-year panel performance warranty</div>
+          <div class="g-item">Free annual system health check for first 3 years</div>
         </div>
       </div>
-      <div class="fr">
-        <div class="fg">
-          <label for="dt">Preferred Date</label>
-          <input type="date" id="dt">
-        </div>
-        <div class="fg">
-          <label for="tm">Preferred Time</label>
-          <select id="tm">
-            <option value="">Select time</option>
-            <option>12:00 pm</option>
-            <option>12:30 pm</option>
-            <option>1:00 pm</option>
-            <option>1:30 pm</option>
-            <option>2:00 pm</option>
-            <option>2:30 pm</option>
-            <option>3:00 pm</option>
-            <option>3:30 pm – Sundown</option>
-            <option>4:00 pm – Last Seating</option>
-          </select>
-        </div>
-      </div>
-      <div class="fg">
-        <label for="gs2">Number of Guests</label>
-        <select id="gs2">
-          <option value="">Select guests</option>
-          <option>1 guest</option>
-          <option>2 guests</option>
-          <option>3 guests</option>
-          <option>4 guests</option>
-          <option>5–6 guests</option>
-          <option>7–10 guests</option>
-          <option>10+ guests (Private Dining)</option>
-        </select>
-      </div>
-      <div class="fg">
-        <label for="nt">Special Requests (optional)</label>
-        <input type="text" id="nt" placeholder="Dietary requirements, occasions...">
-      </div>
-      <button class="bsub" onclick="doBook()">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        Send Reservation via WhatsApp
-      </button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="flo">Arugula <em>Experience</em></div>
-    <div class="fc2">Stand 1426, Zandspruit Estate<br>Hoedspruit, 1380 · Limpopo</div>
-    <div class="fr2">Open · Closes 5 pm<br>Kitchen Closes 4:30 pm</div>
-  </footer>
+<!-- ══ FINAL CTA ══ -->
+<section class="final">
+  <div class="final-bg"></div>
+  <div class="wrap">
+    <div class="final-pre reveal">The decision is simple</div>
+    <h2 class="reveal d1">Own Your<br><span>Energy.</span><br>Own Your Future.</h2>
+    <p class="reveal d2">Every month you wait is another month paying Eskom's ever-increasing rates. Your solar assessment is free, no-obligation, and takes 45 minutes.</p>
+    <div class="final-btns reveal d3">
+      <button class="btn-volt" onclick="wa('Hello, I would like to book my free solar assessment.')">☀ Book Free Assessment</button>
+      <a href="#calculator" class="btn-ghost">↑ Recalculate My Savings</a>
+    </div>
+    <div class="final-meta reveal d4">Free assessment · No obligation · Results in 48 hours · Serving all of South Africa</div>
+  </div>
+</section>
 
-  <!-- JavaScript — loaded at end of body so DOM is ready -->
-  <script src="main.js"></script>
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">Master of <span>Masters</span></div>
+      <div class="footer-links">
+        <a href="#calculator">Solar Calculator</a>
+        <a href="#build">Construction</a>
+        <a href="#top">About</a>
+        <a href="tel:+27820649768">Call Us</a>
+        <a href="mailto:info@masterofmasters.co.za">Email</a>
+      </div>
+      <div class="footer-legal">© 2025 Master of Masters · All rights reserved · NHBRC Registered</div>
+    </div>
+  </div>
+</footer>
 
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script src="script.js"></script>
 </body>
 </html>
